@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Illustrated, Portrait } from "../components/Portrait";
 import { BriefingRecap } from "../components/BriefingRecap";
 import { Button } from "../components/Button";
 import { ForecastScale } from "../components/ForecastScale";
@@ -30,6 +31,7 @@ export function Forecast({ view, scenario, onForecast }: Props) {
    * had not moved the slider. Undefined until then. Only for the sentence below; never stored (D4).
    */
   const [firstGuess, setFirstGuess] = useState<number | null | undefined>(undefined);
+  const illustrated = useContext(Illustrated);
   const ctx = view.current!;
   const advisers = ADVISER_ORDER.map((id) => {
     const { name } = pub.advisers.find((a) => a.id === id)!;
@@ -75,6 +77,7 @@ export function Forecast({ view, scenario, onForecast }: Props) {
             <ul aria-label="Your advisers’ estimates" className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
               {advisers.map((adviser) => (
                 <li key={adviser.id} className="flex gap-2 border-b border-rule py-1">
+                  {illustrated && <Portrait id={adviser.id} size="size-9" />}
                   <span aria-hidden="true" className="w-7 shrink-0 font-mono text-xs leading-5">
                     {adviser.initials}
                   </span>

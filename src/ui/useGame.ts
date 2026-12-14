@@ -21,7 +21,8 @@ import { createSession, type Session } from "./session";
 const bundled = loadContent();
 /** The published assumptions before any facilitator edit, so the editor can show what changed. */
 export const defaults = assumptionsOf(bundled);
-const resolved = resolveEffectiveConfiguration(new URLSearchParams(window.location.search).get("cfg"), bundled);
+export const playtest = document.documentElement.hasAttribute("data-playtest");
+const resolved = resolveEffectiveConfiguration(playtest ? null : new URLSearchParams(window.location.search).get("cfg"), bundled);
 export const overrides = resolved.overrides;
 export const overrideCount = countOverrides(overrides);
 const content = resolved.content;
@@ -166,6 +167,7 @@ export function useGame() {
     view,
     before: session.completed?.before ?? null,
     completed: session.completed,
+    signed: session.signed,
     soundness: comparison,
     retrySoundness,
     start,

@@ -7,19 +7,21 @@ import { boomNote, DECISION_INTRO, levelHaveLine, unaffordableLine, windowNote }
 import { formatEffects, LEVER_LABEL, TRACK_LABEL } from "../format";
 import { choicePreview, pricingNotes } from "../preview";
 import { pub } from "../useGame";
-import type { PublicScenario } from "../../content";
+import { challengeFor, type Meeting, type PublicScenario } from "../../content";
 import type { DisplayedState } from "../../engine";
 
 interface Props {
   view: DisplayedState;
+  meeting?: Meeting;
   scenario: PublicScenario;
   onBuyInfo: () => void;
-  onDecide: (choiceId: string) => void;
+  onDecide: (choiceId: string, keepQuestion: boolean) => void;
 }
 
 /** Steps 3 and 4: an optional information purchase, then one decision. */
-export function Decision({ view, scenario, onBuyInfo, onDecide }: Props) {
+export function Decision({ view, meeting, scenario, onBuyInfo, onDecide }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [keep, setKeep] = useState(false);
   const ctx = view.current!;
   const purchased = view.intel.find((r) => r.turn === view.turn && r.source === "purchase");
   const bought = purchased !== undefined;
@@ -80,7 +82,7 @@ export function Decision({ view, scenario, onBuyInfo, onDecide }: Props) {
             const on = selected === choice.id && available;
             const inputId = `choice-${choice.id}`;
             return (
-              <div key={choice.id} className={`border p-4 ${on ? "border-ink bg-ink text-paper" : "border-rule"} ${available ? "" : "opacity-60"}`}>
+              <div key={choice.id} className={`border p-4 ${on ? "border-ink bg-ink text-paper" : "border-rule"} ${available ? "" : "border-dashed bg-canvas/50"}`}>
                 <div className="flex gap-3">
                   <input
                     id={inputId}
@@ -89,7 +91,10 @@ export function Decision({ view, scenario, onBuyInfo, onDecide }: Props) {
                     className="mt-1.5 size-4 accent-current"
                     checked={on}
                     disabled={!available}
-                    onChange={() => setSelected(choice.id)}
+                    onChange={() => {
+                      setSelected(choice.id);
+                      setKeep(false);
+                    }}
                     aria-describedby={`${inputId}-detail`}
                   />
                   <div>
@@ -127,6 +132,17 @@ export function Decision({ view, scenario, onBuyInfo, onDecide }: Props) {
                         </>
                       )}
                     </p>
+                    {meeting && on && (
+                      <div className="mt-3 border-t border-current pt-2 text-sm">
+                        <p id="private-question" role="status">{challengeFor(meeting, choice.id)}</p>
+                        <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+                          <input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)}
+                            aria-describedby="private-question private-scope" className="size-4 shrink-0 accent-current" />
+                          Keep this question for later
+                        </label>
+                        <p id="private-scope" className="text-xs">Private to this game. It returns in 2032 if you confirm this option.</p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -139,7 +155,7 @@ export function Decision({ view, scenario, onBuyInfo, onDecide }: Props) {
         preview={preview}
         isFinal={ctx.isFinal}
         onConfirm={() => {
-          if (selected && preview?.status === "available") onDecide(selected);
+          if (selected && preview?.status === "available") onDecide(selected, Boolean(meeting && keep));
         }}
       />
 

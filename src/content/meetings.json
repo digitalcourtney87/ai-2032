@@ -1,0 +1,72 @@
+{
+  "attribution-gap": {
+    "situation": "A UK logistics firm has been hacked. Investigators say AI did most of the work. The AI developer disputes that.",
+    "prompt": "Where should we start? Ask firms to report incidents, set rules for what government buys, test AI before sale, or help essential services defend themselves?",
+    "voices": {
+      "shah": {
+        "position": "Get companies to report incidents first.",
+        "ask": "What would those reports tell us?",
+        "reply": "We could compare what the software did across several cases. We’d still be relying on firms to tell us when things went badly."
+      },
+      "harcourt": {
+        "position": "Test the systems before they go on sale.",
+        "ask": "What do we risk by waiting?",
+        "reply": "We might only find out what a system can do after somebody has used it. A test could give us warning, even if it misses some risks."
+      },
+      "chen": {
+        "position": "Get the evidence without delaying UK launches.",
+        "ask": "Who loses out if we insist on checks?",
+        "reply": "A British firm could be waiting for a tool its competitors overseas already have. I’d ask developers to share incident reports while we keep the market open."
+      },
+      "okafor": {
+        "position": "Give essential services the tools to protect themselves.",
+        "ask": "Who would you help first?",
+        "reply": "Think of the people keeping water, energy and transport running. A small operator might know exactly what it needs and still lack the money to buy it."
+      }
+    },
+    "challenges": {
+      "A": "What if the firms you most need to hear from stay silent?",
+      "B": "What protection does this give people outside government?",
+      "C": "Which useful tools might arrive later while checks take place?",
+      "D": "How will operators keep those tools up to date?"
+    }
+  },
+  "open-weight-release": {
+    "situation": "A US lab is about to make a powerful AI model available for anyone to download and adapt. Britain cannot stop the release.",
+    "prompt": "Anyone will soon be able to adapt this model. What can the UK still influence?",
+    "voices": {
+      "shah": {
+        "position": "Ask to test the model before release.",
+        "ask": "What could an early test settle?",
+        "reply": "We could compare it with tools people can already get. We’d learn what this release adds, although we can’t predict every change people will make to it."
+      },
+      "harcourt": {
+        "position": "Keep unprotected versions out of essential services.",
+        "ask": "How much would a ban achieve?",
+        "reply": "We can set conditions for systems we depend on. We can’t stop people elsewhere from changing the model once they have a copy."
+      },
+      "chen": {
+        "position": "Fund British researchers to build on it.",
+        "ask": "Why spend public money on a free model?",
+        "reply": "The download is free. Researchers still need people, computers and time. A grant could let a small team try an idea it couldn’t otherwise afford."
+      },
+      "okafor": {
+        "position": "Agree common rules with other countries.",
+        "ask": "What can talks achieve this late?",
+        "reply": "They may make little difference to this release. I want countries to agree what they will ask of labs before the next one."
+      }
+    },
+    "challenges": {
+      "A": "How will you weigh the benefits of wider research against the risks of wider access?",
+      "B": "What will you do if the lab declines early access?",
+      "C": "How will you keep useful versions available to the people protecting essential services?",
+      "D": "What will protect people while negotiations continue?"
+    }
+  },
+  "januaryRecord": {
+    "A": { "speaker": "shah", "prompt": "We asked companies to report incidents. Who will tell us what happens once anyone can make their own version?" },
+    "B": { "speaker": "okafor", "prompt": "Our buying rules cover government. Who helps the firms outside it?" },
+    "C": { "speaker": "chen", "prompt": "We asked for checks before systems enter the UK market. How would those checks work when people can download the model directly?" },
+    "D": { "speaker": "harcourt", "prompt": "We backed the people running essential services. Can they put this release to work as quickly as everyone else?" }
+  }
+}

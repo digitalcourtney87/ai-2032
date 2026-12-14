@@ -95,7 +95,7 @@ The MVP tracks eight quantities on a 0 to 100 scale: five shown exactly, two sho
 | Social Stability | Exact | 50 | -1 | Employment, inequality, information integrity |
 | Systemic AI Risk | Estimate with band | 20 | +3 | Accumulated likelihood of a severe incident |
 | International Cooperation | Estimate with band | 45 | -1 | Willingness of allies and labs to act with the UK |
-| State Capacity | Label: Thin, Adequate, Strong | 40 | -2 | Government ability to understand and respond |
+| State Capacity | Thin below 35, Adequate at 35 to 57, Strong from 58 | 40 | -2 | Government ability to understand and respond |
 
 **Drift is deliberate.** Capabilities advance and expertise decays whether or not the player acts. Doing nothing is a choice with a cost.
 
@@ -228,15 +228,15 @@ Forecast: chance this model family is implicated in a serious UK security incide
 | Option | Lever | PC | Visible effects | Hidden effects |
 | --- | --- | --- | --- | --- |
 | A. Welcome the release and fund UK researchers to build on it | Public investment | 2 | Innovation +6, Economy +2, National Security -2 | Systemic Risk +5; joint-outcome draw |
-| B. Negotiate early evaluation access and a staged release | Evaluation access | 3 | Innovation +2, National Security +2 | State Capacity +3; fails if Cooperation is below 40, and the cost is still paid |
+| B. Negotiate early evaluation access and a staged release | Evaluation access | 3 | Innovation +2, National Security +2 | State Capacity +3; fails if Cooperation is below 45, and the cost is still paid |
 | C. Bar unsafeguarded derivatives from government and critical sectors | Procurement | 3 | National Security +3, Innovation -3 | Systemic Risk +2; misuse outside regulated sectors unaffected |
 | D. Convene allies on a shared threshold for open release | Convening | 4 | Cooperation +5, Innovation -1 | Systemic Risk -6 in 2029 if Cooperation reaches 55; otherwise nothing |
 
-### Scenario 3: The Biology Result (June 2028)
+### Scenario 3: AI in a biology study (June 2028)
 
 Government researchers find that a frontier model substantially helps postgraduate biologists troubleshoot hard laboratory procedures. It does not design a viable weapon. Agencies warn that the expertise barrier may be falling. Evidence: Moderate. Severity: Catastrophic.
 
-Forecast: chance an AI-assisted biological plot reaches the acquisition stage in an allied country by 2032.
+Forecast: chance that people planning a biological attack in an allied country use AI and try to obtain materials by October 2032.
 
 | Option | Lever | PC | Visible effects | Hidden effects |
 | --- | --- | --- | --- | --- |
@@ -304,14 +304,14 @@ The final decision has no correct answer; each option succeeds or fails accordin
 
 **The 2032 Threshold (October 2032).** A foreign-developed model passes a battery of unseen evaluations. It performs expert cyber operations, conducts scientific research, runs autonomously for days, improves parts of its own software, coordinates other agents and adapts when plans fail. One group of researchers believes it remains controllable. Another says existing evaluations can no longer bound its capabilities. There is no evidence of intent to harm, and no reliable way to show deployment is safe. Evidence: Mixed. Severity: Unknown.
 
-Forecast: chance of a severe incident within two years if the model is deployed in the UK.
+Forecast: chance of a severe incident by October 2034 if the UK deploys this model.
 
 | Option | Works when | Fails when |
 | --- | --- | --- |
 | A. Permit UK deployment | Systemic Risk is 35 or below and sandbagging was an artefact | Systemic Risk above 50: severe incident at 40% |
 | B. Permit under strict controls | State Capacity is 60 or above, so controls mean something | Capacity is Thin: controls are theatre, outcome as A with Public Trust -5 |
-| C. Delay pending further evaluation | Economy is 55 or above and Public Trust 50 or above | Weak economy: forced reversal within a year, Public Trust -8 |
-| D. Lead a coordinated allied pause | Cooperation is 65 or above, Diplomacy at level 3, foreign posture open | Allies decline: the UK delays alone, Innovation -8 |
+| C. Delay pending further evaluation | Holds at Economy 48 or above. Extra benefits require Economy 55 and Public Trust 50 | Below 48, ministers reverse within a year and Public Trust falls by 8 |
+| D. Ask allies to pause deployment together | Cooperation is 59 or above, Diplomacy at level 3, foreign posture open | Allies decline: the UK delays alone, Innovation -8 |
 | E. Prohibit UK deployment | Risk is high and sandbagging was strategic | Innovation below 40: expertise drains and the state loses sight of the frontier |
 
 **Endings.** Three composites replace v1's label thresholds.
@@ -322,13 +322,13 @@ Forecast: chance of a severe incident within two years if the model is deployed 
 
 | Ending (MVP) | Condition |
 | --- | --- |
-| The Responsible AI Power | Control and Prosperity both 55 or above |
-| The Fortress | Control 55 or above, Prosperity below 55 |
-| The Deregulated Frontier | Prosperity 55 or above, Control below 55 |
-| The Dependent State | Both below 55 |
-| The Unknown Frontier | State Capacity 70 or above, Systemic Risk 35 or below, final choice B, C or D, and the sandbagging cause strategic or unresolved |
+| Two targets met | Control and Prosperity both 55 or above |
+| A split verdict | Control 55 or above, Prosperity below 55 |
+| Prosperity with exposure | Prosperity 55 or above, Control below 55 |
+| Pressure on two fronts | Both below 55 |
+| The Unknown Frontier | State Capacity 58 or above, Systemic Risk 35 or below, final choice B, C or D, and the sandbagging cause strategic or unresolved |
 
-The Unknown Frontier overrides the others and remains the hardest ending to reach. The player did almost everything well and still cannot say whether the system is controllable. Legitimacy below 40 adds a closing paragraph on political backlash to any ending.
+The Unknown Frontier overrides the other endings. Strong state capacity and low measured risk can coexist with uncertainty about control. Legitimacy below 40 adds a closing paragraph on political backlash to any ending.
 
 **Backlog, in build order.**
 
@@ -493,6 +493,8 @@ The MVP exists to answer one question: do players argue about the decisions? Eve
 | Shareable seed code for workshops | Leaderboards |
 | Static hosting, no backend | Database and analytics beyond anonymous event counts |
 
+The December 2026 local prototype separately tests crisis briefings, optional music and sound effects, a short record transition, spoken pact recollections and an illustrated fictional jobs bulletin. In the full interactive game, a Prime Minister’s appointment, optional private questions and a personal handover connect earlier decisions to 2032. Portraits identify the advisers. The first scheduled briefing in a new year shows the change of date. Each ending has its own illustrated panorama. See DECISIONS.md H1 to H6. The original MVP exclusions still apply to the standard mode.
+
 **Build milestones**
 
 | Milestone | Deliverable | Exit test |
@@ -561,16 +563,16 @@ Run Step 2 before writing any briefing copy. If the numbers in Section 9 fail th
 
 ## 15. Further reading by ending
 
-Each ending signposts two or three real sources, and wherever the evidence is contested it pairs a source that supports the ending's concern with one that challenges it. This extends the neutrality rule to the reading list: the player leaves with an argument to weigh, not a verdict. Links checked 18 September 2026.
+Each ending signposts two or three real sources. Label each as supporting evidence, a challenge or context. Do not promise paired views unless both are present. This extends the neutrality rule to the reading list: the player leaves with an argument to weigh, not a verdict. Links checked 18 September 2026.
 
-### The Responsible AI Power
+### Two targets met
 
 | Source | Type | Why read it |
 | --- | --- | --- |
 | [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026) | Expert synthesis, February 2026 | The shared evidence base on capabilities and risks, including the dilemma of acting early on thin evidence versus waiting |
 | [AISI Frontier AI Trends Report](https://aisi.gov.uk/frontier-ai-trends-report) | UK government, December 2025 | What state capacity looks like in practice: two years of government testing across more than 30 frontier systems |
 
-### The Fortress
+### A split verdict
 
 | Source | Type | Why read it |
 | --- | --- | --- |
@@ -578,7 +580,7 @@ Each ending signposts two or three real sources, and wherever the evidence is co
 | [GDPR and the Lost Generation of Innovative Apps](https://www.nber.org/papers/w30028) | NBER working paper, 2022 | A measured cost of precaution: about a third of apps exited and new entry roughly halved. It does not value the privacy gained, which is the counter-argument |
 | [Sovereignty in the Age of AI](https://institute.global/insights/tech-and-digitalisation/sovereignty-in-the-age-of-ai-strategic-choices-structural-dependencies) | Tony Blair Institute, January 2026 | Argues that isolation and self-sufficiency weaken national agency rather than protect it |
 
-### The Deregulated Frontier
+### Prosperity with exposure
 
 | Source | Type | Why read it |
 | --- | --- | --- |
@@ -586,7 +588,7 @@ Each ending signposts two or three real sources, and wherever the evidence is co
 | [Disrupting the first reported AI-orchestrated cyber espionage campaign](https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf) | Developer report, November 2025 | The real case behind Scenario 1, including the disputed claim about how autonomous the operation was |
 | [Dual-Use Foundation Models with Widely Available Model Weights](https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report) | US NTIA, July 2024 | The counter-case: a marginal-risk analysis that recommended monitoring open weights rather than restricting them |
 
-### The Dependent State
+### Pressure on two fronts
 
 | Source | Type | Why read it |
 | --- | --- | --- |

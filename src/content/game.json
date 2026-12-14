@@ -56,7 +56,7 @@
       "boomSurcharge": 1
     },
     "band": { "base": 30, "perCapacityPoint": 0.25 },
-    "capacityLabels": { "adequateFrom": 35, "strongFrom": 65 },
+    "capacityLabels": { "adequateFrom": 35, "strongFrom": 58 },
     "evidenceReliability": { "strong": 90, "moderate": 75, "weak": 60, "speculative": 50, "mixed": 60 },
     "thinEvidencePenalty": 10,
     "infoReliability": { "Thin": 65, "Adequate": 75, "Strong": 85 },

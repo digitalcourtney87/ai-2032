@@ -5,12 +5,13 @@
 import { describe, expect, test } from "vitest";
 import { createGame, reduce, type GameState } from "../../src/engine";
 import { loadContent } from "../../src/content";
+import { allHold } from "../../src/engine/conditions";
 import { nextAction, type Policy } from "./fixture";
 
 const content = loadContent();
 
 describe("headlines after a turn resolves", () => {
-  test("the first is the chosen option's headline, or its failure headline", () => {
+  test("the first report matches the actual choice, its conditions and any failure", () => {
     let normal = 0;
     let failed = 0;
     for (let i = 0; i < 150; i++) {
@@ -21,9 +22,14 @@ describe("headlines after a turn resolves", () => {
           const { scenarioId, choiceId } = state.current!;
           const choice = content.scenarios.find((s) => s.id === scenarioId)!.choices.find((c) => c.id === choiceId)!;
           const lead = reduce(state, { type: "ADVANCE" }, content).headlines[0];
-          expect([choice.headline, choice.onFailure?.headline]).toContain(lead);
-          if (lead === choice.headline) normal++;
-          else failed++;
+          if (allHold(choice.succeedsWhen ?? [], state)) {
+            const variant = choice.headlineVariants?.find(v => allHold(v.when, state));
+            expect(lead).toBe(variant?.headline ?? choice.headline);
+            normal++;
+          } else {
+            expect(lead).toBe(choice.onFailure?.headline);
+            failed++;
+          }
         }
         state = reduce(state, nextAction(state, policy), content);
       }

@@ -110,6 +110,7 @@ export const choiceSchema: z.ZodType<Choice> = z.strictObject({
   queues: z.array(queueSpec),
   requires: conditions,
   succeedsWhen: conditions.optional(),
+  headlineVariants: z.array(z.strictObject({ when: conditions.min(1), headline: text })).min(1).optional(),
   onFailure: z.strictObject({ effects: effectsSchema, flagsAdded: z.array(text), queues: z.array(queueSpec), headline: text }).optional(),
   headline: text,
 });

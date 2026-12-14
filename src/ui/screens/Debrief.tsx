@@ -1,3 +1,4 @@
+import { Finale } from "../components/Chapter";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ENDING_PLATES } from "../art/plates";
@@ -15,10 +16,15 @@ import { sectionNumber, type DebriefSectionId } from "../debrief/sections";
 import { TalkItOver } from "../debrief/TalkItOver";
 import { WhatIfPanel } from "../debrief/WhatIfPanel";
 import { WorldPanel } from "../debrief/WorldPanel";
-import { overrideCount, pub, type SoundnessState, type UnaffordableAt, type WhatIfAnswer } from "../useGame";
+import { overrideCount, playtest, pub, type SoundnessState, type UnaffordableAt, type WhatIfAnswer } from "../useGame";
 import type { DisplayedState } from "../../engine";
 
+import { Handover } from "../components/Story";
+import { storyRecord } from "../story";
+import type { SignedChoice } from "../crisisPreview";
+
 interface Props {
+  story?: { signed: SignedChoice[]; keptTurns: number[] };
   view: DisplayedState;
   soundness: SoundnessState;
   onRetrySoundness: () => void;
@@ -35,9 +41,9 @@ const section = (id: DebriefSectionId) => ({ id, number: sectionNumber(id) });
  * (spec Section 11). The six panels come in the order of DECISIONS.md section F: what
  * the player can try first, the reference panels closed until wanted, then sharing.
  */
-export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordable, onRestart }: Props) {
+export function Debrief({ story, view, soundness, onRetrySoundness, whatIf, unaffordable, onRestart }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const [copied, setCopied] = useState<"text" | "json" | "link" | "link-failed" | null>(null);
+  const [copied, setCopied] = useState<"text" | "json" | "link" | "link-failed" | "summary-failed" | null>(null);
   const [showJson, setShowJson] = useState(false);
   // The decision the What if panel changes. It opens on the decision to argue about, the same one on every replay of this run.
   const [whatIfAt, setWhatIfAt] = useState(() => (view.debrief ? pivotalDecision(view.debrief) : 0));
@@ -45,12 +51,14 @@ export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordabl
 
   const debrief = view.debrief;
   if (!debrief || !view.truth) return null;
+  const record = story ? storyRecord(pub, story.signed, story.keptTurns, view.history) : undefined;
   const ending = pub.endings[debrief.endingId];
   const summary = runSummary(view, (id) => pub.scenarios[id]?.title ?? id, ending?.title ?? debrief.endingId);
   const summaryText = showJson ? JSON.stringify(summary, null, 2) : runSummaryText(summary);
   const mark = ENDING_PLATES[debrief.endingId];
   // The seed and any facilitator edits, and nothing about how this run went.
-  const link = worldLink(window.location.origin + window.location.pathname, window.location.search, view.seedCode);
+  const offline = window.location.protocol === "file:";
+  const link = offline ? view.seedCode : worldLink(window.location.origin + window.location.pathname, window.location.search, view.seedCode);
 
   async function copy() {
     // No network call: the summary goes to the clipboard and nowhere else (DECISIONS.md, decision 11).
@@ -58,7 +66,7 @@ export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordabl
       await navigator.clipboard.writeText(summaryText);
       setCopied(showJson ? "json" : "text");
     } catch {
-      setCopied(null);
+      setCopied("summary-failed");
     }
   }
 
@@ -86,15 +94,23 @@ export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordabl
   return (
     <div className="space-y-8" data-testid="debrief">
       <header>
-        {mark && <Figure {...mark} className="mb-6 max-w-[12rem]" />}
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">October 2032 &middot; Your record</p>
-        <h1 ref={heading} tabIndex={-1} className="mt-2 text-4xl outline-none">{ending?.title}</h1>
+        {record && ending ? (
+          <Finale id={debrief.endingId} title={ending.title} heading={heading} />
+        ) : (
+          <>
+            {mark && <Figure {...mark} className="mb-6 max-w-[12rem]" />}
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">October 2032 decision &middot; Outlook to October 2034</p>
+            <h1 ref={heading} tabIndex={-1} className="mt-2 text-4xl outline-none">{ending?.title}</h1>
+          </>
+        )}
         <p className="mt-6 text-lg">{ending?.text}</p>
+        {view.headlines[0] && <p className="mt-4 border-l-2 border-rule pl-4">{view.headlines[0]}</p>}
         {debrief.backlash && <p className="mt-4">{pub.backlashText}</p>}
         <p className="mt-4 text-sm text-muted">
           What follows separates what you decided from what the dice delivered. Every simulated number is the output of this game&rsquo;s
           assumptions, which you can inspect, and none of it is a finding about the real world.
         </p>
+        {record && <Handover record={record} onCompare={tryAnother} />}
       </header>
 
       <Panel {...section("panel-at-a-glance")} title="At a glance">
@@ -125,22 +141,26 @@ export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordabl
 
       <Panel {...section("panel-share")} title="Share your run">
         <div className="space-y-6">
-          <div>
+          {!playtest && <div>
             <h3 className="font-semibold">Play the same world as a friend</h3>
-            <p className="mt-1 text-sm">
-              {/* With a facilitator's edits the world is drawn from the edited odds, which only the link carries, so the code alone is not enough. */}
-              Anyone who opens this link
-              {overrideCount === 0 && (
-                <>
-                  , or enters seed code <span className="font-mono font-medium tracking-wider text-ink">{view.seedCode}</span>,
-                </>
-              )}{" "}
-              plays the same world and faces the same dice. The link says nothing about how your run went, so they start fresh. If you play it
-              again yourself, you will know what is coming.
-            </p>
+            {offline ? (
+              <p className="mt-1 text-sm">Give this seed code to someone with the game to start in the same world.</p>
+            ) : (
+              <p className="mt-1 text-sm">
+                {/* With a facilitator's edits the world is drawn from the edited odds, which only the link carries, so the code alone is not enough. */}
+                Anyone who opens this link
+                {overrideCount === 0 && (
+                  <>
+                    , or enters seed code <span className="font-mono font-medium tracking-wider text-ink">{view.seedCode}</span>,
+                  </>
+                )}{" "}
+                plays the same world and faces the same dice. The link says nothing about how your run went, so they start fresh. If you play it
+                again yourself, you will know what is coming.
+              </p>
+            )}
             <p className="mt-2 break-all font-mono text-xs" data-testid="world-link">{link}</p>
-            <Button className="mt-3" onClick={copyLink}>Copy link to this world</Button>
-          </div>
+            <Button className="mt-3" onClick={copyLink}>{offline ? "Copy seed code" : "Copy link to this world"}</Button>
+          </div>}
           <div>
             <h3 className="font-semibold">Your run summary</h3>
             <p className="mt-1 text-sm text-muted">
@@ -155,9 +175,9 @@ export function Debrief({ view, soundness, onRetrySoundness, whatIf, unaffordabl
           </div>
           <p className="text-sm" aria-live="polite">
             {copied === "link"
-              ? "Link to this world copied."
-              : copied === "link-failed"
-                ? "Copying is blocked in this browser. Select the link above and copy it."
+              ? (offline ? "Seed code copied." : "Link to this world copied.")
+              : (copied === "link-failed" || copied === "summary-failed")
+                ? "Copying is blocked in this browser. Select the text above and copy it."
                 : copied ? `Copied as ${copied === "json" ? "JSON" : "text"}.` : ""}
           </p>
           <Button variant="quiet" onClick={onRestart}>Play a new world</Button>

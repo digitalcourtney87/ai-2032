@@ -2,7 +2,7 @@
   "id": "false-alarm",
   "date": "2031-06",
   "title": "The Warning",
-  "briefing": "Credible intelligence indicates an imminent AI-enabled attack on UK infrastructure. The source has been right before and wrong before. There is no time to commission analysis, and the advice in the room is not agreed.",
+  "briefing": "A source warns that an AI-enabled attack on UK infrastructure may be imminent. Some of this source’s past warnings proved accurate. Others did not.",
   "isCrisis": true,
   "domain": "cyber",
   "evidenceStrength": "weak",
@@ -33,7 +33,7 @@
   },
   "adviserViews": {
     "shah": {
-      "stance": "A single source with a mixed record. Prepare quietly; do not spend credibility you will need for a real one.",
+      "stance": "We have one source with a mixed record. Prepare quietly while we check the warning.",
       "recommends": "A"
     },
     "harcourt": {
@@ -45,7 +45,7 @@
       "recommends": "A"
     },
     "okafor": {
-      "stance": "Cry wolf once and the next warning is ignored. Raise the standards, which helps either way.",
+      "stance": "A false alarm could weaken trust in the next warning. Raise standards so operators are better prepared either way.",
       "recommends": "B"
     }
   },
@@ -205,7 +205,7 @@
     },
     {
       "id": "D",
-      "text": "Task the government incident-response model to test the intelligence.",
+      "text": "Ask the government’s AI team for a second assessment while officials prepare a response.",
       "lever": "publicInvestment",
       "politicalCost": 2,
       "restrictive": false,
@@ -244,13 +244,13 @@
           }
         }
       ],
-      "headline": "The government's incident-response model sweeps exposed networks overnight."
+      "headline": "Officials prepare a response while the government’s AI team checks the warning. No second assessment is available yet."
     }
   ],
   "evidencePanel": {
     "known": "The UK's official assessment is that AI will raise the frequency and intensity of intrusions.",
-    "unknown": "Whether this warning is one of them. Players sometimes prepare for nothing, and that is part of the lesson.",
-    "whyItMatters": "Acting on a false alarm costs credibility. Ignoring a true one costs far more. You must choose before you know which this is.",
+    "unknown": "Whether this particular warning is accurate.",
+    "whyItMatters": "A public warning can disrupt services and damage trust if it proves false. Waiting may leave operators with less time to respond.",
     "sources": [
       {
         "label": "NCSC, Impact of AI on cyber threat from now to 2027",

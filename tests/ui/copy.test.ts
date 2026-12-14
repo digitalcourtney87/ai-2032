@@ -214,7 +214,9 @@ describe("the least likely thing that happened", () => {
   });
 
   test("names the decision it was linked to with the change in odds, never as fate", () => {
-    expect(linkSentence(3, "The Biology Result", 0, 0.3)).toBe(`${PREFIX}, your decision in turn 3, The Biology Result, raised its odds from 0% to 30%.`);
+    expect(linkSentence(3, "The Biology Result", 0, 0.3)).toContain("first estimated its chance at 30% in turn 3, The Biology Result");
+    expect(causalSentence("A new event", 0, 0.25)).toContain("first estimate for “A new event” was 25%");
+    expect(causalSentence("A new event", 0, 0.25)).not.toContain("from 0%");
     expect(linkSentence(3, "The Biology Result", 0.4, 0.2)).toBe(`${PREFIX}, your decision in turn 3, The Biology Result, lowered its odds from 40% to 20%.`);
     expect(linkSentence(3, "The Biology Result", 0.3, 0.3)).toBe(`${PREFIX}, your decision in turn 3, The Biology Result, left its odds unchanged at 30%.`);
   });
@@ -270,9 +272,15 @@ describe("decision quality in plain words", () => {
     expect(WHAT_IF_PREVIOUS).not.toMatch(/latest result|new result/i);
   });
 
+  test("a near miss never rounds up to the target in the debrief", () => {
+    const sentence = compositeSentence({ control: 164 / 3, prosperity: 55, legitimacy: 49 });
+    expect(sentence).toContain("54.7 out of 100 for control");
+    expect(sentence).toContain("55 for prosperity");
+  });
+
   test("the composites are named in words a newcomer can follow", () => {
     expect(compositeSentence({ control: 61.7, prosperity: 48.2, legitimacy: 55 })).toBe(
-      `${PREFIX}, the country finished on 62 out of 100 for control (security, the state's capacity and low systemic AI risk), 48 for prosperity (economy, innovation and social stability) and 55 for legitimacy (public trust). Most endings depend on whether control and prosperity each reached 55.`,
+      `${PREFIX}, the country finished on 61.7 out of 100 for control (security, the state's capacity and low systemic AI risk), 48.2 for prosperity (economy, innovation and social stability) and 55 for legitimacy (public trust). Most endings depend on whether control and prosperity each reached 55.`,
     );
   });
 });

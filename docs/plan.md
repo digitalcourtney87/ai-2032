@@ -4,6 +4,14 @@
 
 Sources: `docs/spec.md` (Game Design Specification v2) and `docs/handoff.md` (Claude Code Build Handoff). Where they disagree the spec wins. Every decision below is copied into `DECISIONS.md` in Phase 0.
 
+## Full-game revision, 14 December 2026
+
+The [content review](AI-2032-Content-Review.md) led to a separate [full-game candidate](AI-2032-Full-Game-Checks.md). Both previously impossible outcomes now have tested routes. The original five-player file is unchanged. Keep the two builds separate when reporting observations. Human sessions and physical device checks remain open.
+
+## Interactive prototype review, 13 December 2026
+
+The [technical and content review](AI-2032-Audit.md) records two desktop Chrome rehearsals, the unchanged balance results and a separate comparison of the interruption choices. The [five-player opening test](playtest.md) is ready. Physical devices, the full browser suite and human checks remain open.
+
 ## TLDR
 
 Build AI 2032, a static single-page decision game (React 18, TypeScript strict, Vite, Tailwind, Zod, Recharts, Vitest) about governing frontier AI from a UK middle-power position. The engine is pure, deterministic TypeScript and is the whole game; content is Zod-validated JSON; the UI only renders `displayed(state)`. Work follows the handoff's seven gated phases: scaffold, engine, content, balance harness, turn interface, crisis turns, debrief, polish. A run is always eight turns (the handoff's "seven-turn run" is overruled by the spec).

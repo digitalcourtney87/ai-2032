@@ -11,20 +11,21 @@ const REMAINING = ["6:00", "4:30", "3:00", "1:00", "0:00"] as const;
 interface Props {
   /** Index of the current step: briefing, forecast, decision, investment, consequences. */
   step: number;
+  inverted?: boolean;
 }
 
-export function CrisisClock({ step }: Props) {
+export function CrisisClock({ step, inverted }: Props) {
   const remaining = REMAINING[Math.min(step, REMAINING.length - 1)];
   return (
     <p
-      className="inline-flex items-baseline gap-2 border border-ink px-3 py-1"
+      className={`inline-flex flex-wrap items-baseline gap-2 border px-3 py-1 ${inverted ? "border-paper" : "border-ink"}`}
       role="img"
       aria-label={`Crisis turn. Simulated clock: ${remaining} remaining. The clock moves only as you move; take the time you need.`}
     >
       <Icon name="crisis" className="self-center" />
       <span className="font-mono text-xs font-medium uppercase tracking-widest">Crisis</span>
       <span className="font-mono text-xl">{remaining}</span>
-      <span className="font-mono text-xs uppercase tracking-wider text-muted">simulated</span>
+      <span className={`font-mono text-xs uppercase tracking-wider ${inverted ? "text-paper" : "text-muted"}`}>simulated</span>
     </p>
   );
 }

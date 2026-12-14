@@ -2,7 +2,7 @@
   "id": "open-weight-release",
   "date": "2027-09",
   "title": "The Open-Weight Release",
-  "briefing": "A US-headquartered laboratory with a large London office will release the weights of a powerful model. Its cyber capability is about six months behind the closed frontier, and safeguards can be removed after release. The UK cannot stop it.",
+  "briefing": "A US lab with a London office will let anyone download and adapt a powerful AI model. Its cyber skills are about six months behind the best private models. People can change the safeguards in their copies. The UK cannot stop the release.",
   "isCrisis": false,
   "domain": "cyber",
   "evidenceStrength": "moderate",
@@ -25,7 +25,7 @@
   },
   "adviserViews": {
     "shah": {
-      "stance": "Six months behind the frontier means the marginal risk is measurable. Get our evaluators in before release and measure it.",
+      "stance": "Ask for early access. We can test what this model adds to the tools already available.",
       "recommends": "B"
     },
     "harcourt": {
@@ -109,7 +109,7 @@
     },
     {
       "id": "B",
-      "text": "Negotiate early evaluation access and a staged release.",
+      "text": "Ask the lab to let us test the model early and release it in stages.",
       "lever": "evaluationAccess",
       "politicalCost": 3,
       "restrictive": false,
@@ -151,7 +151,7 @@
     },
     {
       "id": "C",
-      "text": "Bar unsafeguarded derivatives from government and critical sectors.",
+      "text": "Ban versions without safeguards in government and essential services.",
       "lever": "procurement",
       "politicalCost": 3,
       "restrictive": true,
@@ -204,7 +204,7 @@
     },
     {
       "id": "D",
-      "text": "Convene allies on a shared threshold for open release.",
+      "text": "Ask allies to agree when models should be made freely available.",
       "lever": "convening",
       "politicalCost": 4,
       "restrictive": false,
@@ -234,13 +234,13 @@
     }
   ],
   "evidencePanel": {
-    "known": "Safeguards on released weights can be removed cheaply, and released weights cannot be recalled.",
+    "known": "The US government’s 2024 review found too little evidence to settle whether restricting access to model weights was justified. Weights are the data that let others run and adapt a model.",
     "unknown": "Whether capability at this level, openly available, helps attackers more than it helps defenders.",
-    "whyItMatters": "If the marginal risk is small, restriction buys little and costs a research base. If it is large, the release cannot be undone.",
+    "whyItMatters": "Open access lets researchers work independently. Once people have copies, the lab cannot take them all back.",
     "sources": [
       {
         "label": "US NTIA, Dual-Use Foundation Models with Widely Available Model Weights (2024)",
-        "url": "https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report",
+        "url": "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf",
         "reviewed": "2026-09-18"
       },
       {

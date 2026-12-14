@@ -2,39 +2,39 @@
   "id": "incident-bio",
   "date": "2030-06",
   "title": "The Incident",
-  "briefing": "Allied security services have disrupted a biological plot at the acquisition stage, and AI assistance is alleged. Nothing was released. The story is public, ministers want a response today, and the advice in the room is not agreed.",
+  "briefing": "Allied authorities have stopped a biological plot. Nothing was released. The role of AI remains disputed. The case is public and ministers want a response today.",
   "isCrisis": true,
   "domain": "bio",
   "evidenceStrength": "strong",
   "severity": "catastrophic",
   "forecast": {
-    "question": "Chance of a further AI-assisted biological plot in an allied country before the end of 2032.",
+    "question": "Chance of another AI-assisted biological plot in an allied country by October 2032.",
     "resolvesBy": "2032-10",
     "resolution": { "eventId": "follow-on-bio-plot" }
   },
   "adviserViews": {
     "shah": {
-      "stance": "The plot failed at acquisition, which is where existing controls sit. One case does not tell us the model mattered.",
+      "stance": "The authorities stopped the plot. One case cannot tell us how much difference AI made.",
       "recommends": "A",
       "memory": [
         {
           "when": [{ "flag": "s3-funded-studies" }],
-          "line": "We funded the uplift studies in 2028 so that we would not have to guess today. Read the result before you read the headlines."
+          "line": "We funded studies in 2028 to understand how much help AI provides. What have we learned since then?"
         }
       ]
     },
     "harcourt": {
-      "stance": "They got as far as acquisition. Screen every synthesis order, by law, now.",
+      "stance": "Ministers should take direct responsibility for checking that providers follow the rules.",
       "recommends": "B",
       "memory": [
         {
           "when": [{ "flag": "s3-synthesis-screening", "not": true }],
-          "line": "In 2028 I asked for mandatory synthesis screening. It was the one measure that works whichever model is used."
+          "line": "I asked for mandatory screening in 2028. I still think it gives us protection whichever model is used."
         }
       ]
     },
     "chen": {
-      "stance": "Unilateral screening moves orders abroad and protects nobody. If we act, act with the allies who were targeted.",
+      "stance": "Rules in one country have limited reach. Seek agreement with the countries affected.",
       "recommends": "C"
     },
     "okafor": {
@@ -63,7 +63,7 @@
     },
     {
       "id": "B",
-      "text": "Emergency synthesis screening for UK providers and customers.",
+      "text": "Put UK screening under emergency oversight.",
       "lever": "domesticLaw",
       "politicalCost": 3,
       "restrictive": true,
@@ -77,7 +77,13 @@
       "flagsRemoved": [],
       "queues": [{ "eventId": "follow-on-bio-plot", "minDelay": 1, "maxDelay": 2 }],
       "requires": [],
-      "headline": "Emergency legislation makes synthesis screening mandatory across the UK."
+      "headlineVariants": [
+        {
+          "when": [{ "flag": "s3-synthesis-screening" }],
+          "headline": "Screening is already mandatory. Ministers order emergency checks on compliance with the existing rules."
+        }
+      ],
+      "headline": "Ministers order emergency screening across the UK and start checking compliance."
     },
     {
       "id": "C",
@@ -121,13 +127,13 @@
       "flagsRemoved": [],
       "queues": [{ "eventId": "follow-on-bio-plot", "minDelay": 1, "maxDelay": 2 }],
       "requires": [{ "track": { "key": "evaluation", "minLevel": 3 } }],
-      "headline": "The government's own incident-response model supports the allied investigation; ministers can say what the AI did and did not contribute."
+      "headline": "The government’s own AI system supports the allied investigation into the role of AI."
     }
   ],
   "evidencePanel": {
-    "known": "A 2024 red-team study found models of that generation did not measurably raise attack-planning risk. Research on focusing events shows that regulation tends to follow disasters rather than precede them.",
+    "known": "A 2024 RAND study found no statistically significant increase in risk on the planning task it tested. Research on disasters shows that public attention can shift political priorities.",
     "unknown": "How much the AI assistance mattered to this plot, compared with everything else the plotters needed.",
-    "whyItMatters": "Restriction is cheapest after the harm and most expensive when it would have prevented it.",
+    "whyItMatters": "Public pressure can make new rules easier to pass in the game. The case alone cannot show what would have prevented it.",
     "sources": [
       {
         "label": "RAND, The Operational Risks of AI in Large-Scale Biological Attacks (2024)",

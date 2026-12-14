@@ -1,8 +1,8 @@
 {
   "id": "deepfake-election",
   "date": "2029-05",
-  "title": "The Deepfake Election",
-  "briefing": "Three days before a general election, audio appears to show a senior politician admitting corruption. It has 14 million views. Forensic analysis cannot yet say whether it is real.",
+  "title": "The Election Recording",
+  "briefing": "Three days before a general election, a recording appears to capture a senior politician admitting corruption. Under this game's assumptions, it has had 14 million views. Analysts cannot yet tell whether it is genuine.",
   "isCrisis": true,
   "domain": "information",
   "evidenceStrength": "weak",
@@ -33,7 +33,7 @@
   },
   "adviserViews": {
     "shah": {
-      "stance": "Forensics needs 48 hours we do not have. Anything we assert now, we assert without evidence.",
+      "stance": "The team needs another 48 hours to check the recording. Saying more now could mislead voters.",
       "recommends": "A"
     },
     "harcourt": {
@@ -45,7 +45,7 @@
       "recommends": "B"
     },
     "okafor": {
-      "stance": "Fourteen million views and rising. Slow it down and label it; do not take it down.",
+      "stance": "Millions have already heard it. Slow down sharing and label the recording while people check it.",
       "recommends": "C"
     }
   },
@@ -142,7 +142,7 @@
     },
     {
       "id": "C",
-      "text": "Ask platforms to add friction and labels, not removal.",
+      "text": "Ask platforms to label the recording and slow down sharing.",
       "lever": "marketAccess",
       "politicalCost": 3,
       "restrictive": true,
@@ -167,11 +167,11 @@
         }
       ],
       "requires": [],
-      "headline": "Platforms add sharing friction and an 'unverified' label to the recording at the government's request."
+      "headline": "Platforms add a warning before people share the recording and label it unverified."
     },
     {
       "id": "D",
-      "text": "Emergency provenance rules for political media.",
+      "text": "Propose emergency rules requiring political media to show where it came from.",
       "lever": "domesticLaw",
       "politicalCost": 4,
       "restrictive": true,
@@ -214,7 +214,7 @@
       "flagsRemoved": [],
       "queues": [],
       "requires": [],
-      "headline": "Emergency provenance rules for political media are laid before Parliament; they will not bind before polling day."
+      "headline": "Ministers propose rules for the next Parliament to consider. Nothing changes before polling day."
     },
     {
       "id": "E",
@@ -259,13 +259,29 @@
           }
         }
       ],
-      "headline": "The national provenance service publishes an authentication result within 12 hours."
+      "headlineVariants": [
+        {
+          "when": [
+            { "draw": { "key": "recording-authentic", "probability": 30 } },
+            { "draw": { "key": "authentication-correct", "probability": 90 } }
+          ],
+          "headline": "Within 12 hours, the national verification service says the recording appears genuine. Its assessment is provisional."
+        },
+        {
+          "when": [
+            { "draw": { "key": "recording-authentic", "probability": 30 }, "not": true },
+            { "draw": { "key": "authentication-correct", "probability": 90 }, "not": true }
+          ],
+          "headline": "Within 12 hours, the national verification service says the recording appears genuine. Its assessment is provisional."
+        }
+      ],
+      "headline": "Within 12 hours, the national verification service says the recording appears fabricated. Its assessment is provisional."
     }
   ],
   "evidencePanel": {
     "known": "A study of the 2024 UK and European elections found no evidence that AI content changed results, but signs of damage to trust in the information environment.",
     "unknown": "Whether this recording is real, and whether anyone will believe the answer when it comes.",
-    "whyItMatters": "Every option is a bet on authenticity made before the evidence arrives.",
+    "whyItMatters": "An early statement could spread a false claim. Waiting leaves voters to judge the recording without guidance.",
     "sources": [
       {
         "label": "CETaS, AI-Enabled Influence Operations: Threat Analysis of the 2024 UK and European Elections",

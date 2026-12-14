@@ -3,7 +3,7 @@ import { Button } from "../components/Button";
 import {
   backersLine, forecastRecap, remainingLine, STILL_OPEN_NOTE, stopHereNote, THINK_IT_OVER, WHAT_NEXT_NOTE, whoBacksWhat, worldLink,
 } from "../copy";
-import { pub } from "../useGame";
+import { playtest, pub } from "../useGame";
 import type { PublicScenario } from "../../content";
 import type { TurnConsequences } from "../consequences";
 
@@ -12,6 +12,8 @@ interface Props {
   /** The scenario played on turn 1. */
   scenario: PublicScenario;
   turn: number;
+  compact?: boolean;
+  question?: string;
   seedCode: string;
   onContinue: () => void;
   onRestart: () => void;
@@ -32,11 +34,30 @@ const revealPanel = (panel: HTMLElement | null) => {
  * think over. The measured changes are not repeated: the consequences screen has just shown them.
  * Reads only displayed() snapshots and public content.
  */
-export function FirstDecision({ consequences, scenario, turn, seedCode, onContinue, onRestart }: Props) {
+export function FirstDecision({ compact, question, consequences, scenario, turn, seedCode, onContinue, onRestart }: Props) {
   const [stopping, setStopping] = useState(false);
   const [copied, setCopied] = useState<"done" | "failed" | null>(null);
   const rows = whoBacksWhat(scenario, scenario.choices, pub.advisers);
-  const link = worldLink(`${window.location.origin}${window.location.pathname}`, window.location.search, seedCode);
+  const offline = window.location.protocol === "file:";
+  const link = offline ? seedCode : worldLink(`${window.location.origin}${window.location.pathname}`, window.location.search, seedCode);
+
+  const options = (
+    <ul className="mt-3 space-y-3">
+      {rows.map((row) => {
+        const mine = row.id === consequences.chose?.id;
+        return (
+          <li key={row.id} className={`border-l-2 pl-4 ${mine ? "border-ink" : "border-transparent"}`}>
+            <span className="font-semibold">
+              Option {row.id}
+              {mine ? " (your choice)" : ""}.
+            </span>{" "}
+            {row.text}
+            <span className="mt-0.5 block text-sm text-muted">{backersLine(row.backers)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   async function copyLink() {
     // No network call: the link goes to the clipboard and nowhere else (DECISIONS.md, decision 11).
@@ -70,39 +91,44 @@ export function FirstDecision({ consequences, scenario, turn, seedCode, onContin
         </div>
       </section>
 
-      {stopping && (
+      {stopping && playtest && (
+        <section id="stop-here" ref={revealPanel} aria-labelledby="stop-here-heading" className="border border-ink p-5">
+          <h2 id="stop-here-heading" className="text-xl">Thanks for playing</h2>
+          <p className="mt-2">You can finish here. Your first decision is below.</p>
+          <Button className="mt-4" variant="quiet" onClick={onRestart}>Back to the start</Button>
+        </section>
+      )}
+
+      {stopping && !playtest && (
         <section id="stop-here" ref={revealPanel} aria-labelledby="stop-here-heading" className="border border-ink p-5">
           <h2 id="stop-here-heading" className="text-xl">Play the same world as a friend</h2>
-          <p className="mt-2 text-sm">{stopHereNote(seedCode)}</p>
+          <p className="mt-2 text-sm">{offline ? "Share this seed code with someone who has the game. They start from the beginning." : stopHereNote(seedCode)}</p>
           <p className="mt-3 break-all font-mono text-xs" data-testid="world-link">{link}</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={copyLink}>Copy link to this world</Button>
+            <Button onClick={copyLink}>{offline ? "Copy seed code" : "Copy link to this world"}</Button>
             <Button variant="quiet" onClick={onRestart}>Back to the start</Button>
           </div>
           <p className="mt-2 text-sm">Back to the start opens the title page with a new world.</p>
           <p className="mt-2 text-sm" aria-live="polite">
-            {copied === "done" ? "Link copied." : copied === "failed" ? "Copying is blocked in this browser. Select the link above and copy it." : ""}
+            {copied === "done" ? (offline ? "Seed code copied." : "Link copied.") : copied === "failed" ? "Copying is blocked in this browser. Select the text above and copy it." : ""}
           </p>
         </section>
       )}
 
       <section aria-labelledby="pause-chose">
         <h2 id="pause-chose" className="text-xl">Your choice, and who backed each option</h2>
-        <ul className="mt-3 space-y-3">
-          {rows.map((row) => {
-            const mine = row.id === consequences.chose?.id;
-            return (
-              <li key={row.id} className={`border-l-2 pl-4 ${mine ? "border-ink" : "border-transparent"}`}>
-                <span className="font-semibold">
-                  Option {row.id}
-                  {mine ? " (your choice)" : ""}.
-                </span>{" "}
-                {row.text}
-                <span className="mt-0.5 block text-sm text-muted">{backersLine(row.backers)}</span>
-              </li>
-            );
-          })}
-        </ul>
+        {compact && consequences.chose ? (
+          <>
+            <p className="mt-3 border-l-2 border-ink pl-3">Option {consequences.chose.id}. {consequences.chose.text}</p>
+            {question && (
+              <p className="mt-3 bg-canvas/50 p-3"><strong className="text-sm">Your private question</strong><br />{question}</p>
+            )}
+            <details className="mt-3">
+              <summary className="cursor-pointer py-2 font-semibold text-accent">Review all options and their backers</summary>
+              {options}
+            </details>
+          </>
+        ) : options}
       </section>
 
       {consequences.unknown && (

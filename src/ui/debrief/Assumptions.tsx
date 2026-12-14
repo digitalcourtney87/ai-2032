@@ -61,7 +61,7 @@ export function Assumptions({ scenarioId }: { scenarioId: string }) {
 
       <section aria-label="World profile odds">
         <h3 className="font-semibold">How the hidden world is drawn</h3>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="World probabilities by profile" tabIndex={0}>
           <table className="mt-2 w-full text-left">
             <thead>
               <tr className="border-b border-rule text-muted">

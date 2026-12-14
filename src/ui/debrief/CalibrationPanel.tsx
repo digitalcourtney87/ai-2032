@@ -1,5 +1,5 @@
 import { CartesianGrid, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
-import { BRIER_GLOSS, calibrationBins } from "./copy";
+import { BRIER_GLOSS, calibrationBins, hypotheticalDeployment } from "./copy";
 import { ADVISER_ORDER, percent } from "../format";
 import { pub } from "../useGame";
 import type { DisplayedState } from "../../engine";
@@ -26,7 +26,7 @@ export function CalibrationPanel({ view }: { view: DisplayedState }) {
 
       <figure>
         <div
-          className="h-72 w-full"
+          className="h-72 w-full overflow-clip"
           role="img"
           aria-label={`Calibration chart. ${bins.map((b) => `Forecasts of ${b.label}: ${b.count}, of which ${Math.round(b.observed)}% happened`).join(". ")}.`}
         >
@@ -57,7 +57,7 @@ export function CalibrationPanel({ view }: { view: DisplayedState }) {
         <thead>
           <tr className="border-b border-rule text-left text-muted">
             <th scope="col" className="py-1 pr-2 font-normal">Question</th>
-            <th scope="col" className="whitespace-nowrap py-1 pr-2 text-right font-normal">You said</th>
+            <th scope="col" className="py-1 pr-2 text-right font-normal sm:whitespace-nowrap">You said</th>
             <th scope="col" className="py-1 font-normal">What happened</th>
           </tr>
         </thead>
@@ -66,7 +66,13 @@ export function CalibrationPanel({ view }: { view: DisplayedState }) {
             <tr key={f.turn} className="border-b border-rule align-top" data-testid="forecast-row" data-forecast={f.forecast} data-outcome={f.outcome}>
               <td className="py-1 pr-2">{pub.scenarios[f.scenarioId]?.forecastQuestion}</td>
               <td className="py-1 pr-2 text-right font-mono">{percent(f.forecast)}</td>
-              <td className="whitespace-nowrap py-1">{f.outcome === 1 ? "It happened" : "It did not happen"}</td>
+              <td className="py-1">
+                {f.scenarioId === "deepfake-election"
+                  ? (f.outcome === 1 ? "The recording was genuine" : "The recording was fabricated")
+                  : hypotheticalDeployment(view, f.turn)
+                  ? (f.outcome === 1 ? "Incident in a hypothetical deployment" : "No incident in a hypothetical deployment")
+                  : (f.outcome === 1 ? "It happened" : "It did not happen")}
+              </td>
             </tr>
           ))}
         </tbody>

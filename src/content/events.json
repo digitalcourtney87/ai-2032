@@ -267,7 +267,7 @@
   },
   {
     "id": "labour-data-signal",
-    "title": "The first year of quarterly labour data is published",
+    "title": "The first quarterly hiring figures arrive",
     "domain": "labour",
     "severe": false,
     "publicIncident": false,
@@ -284,10 +284,10 @@
         }
       ],
       "reliability": 70,
-      "leansTrue": "A year of quarterly labour data: junior roles are not reappearing elsewhere in the economy. The shock looks structural.",
-      "leansFalse": "A year of quarterly labour data: displaced junior hiring is reappearing in new roles and smaller firms. The shock looks transitional."
+      "leansTrue": "The first figures show little sign of junior roles returning elsewhere. The change may last.",
+      "leansFalse": "The first figures show smaller firms hiring beginners for new roles. The change may be temporary."
     },
-    "headline": "First annual cut of the new quarterly labour data is published."
+    "headline": "Officials publish the first quarterly figures on junior hiring."
   },
   {
     "id": "offshoring",
@@ -541,7 +541,7 @@
   },
   {
     "id": "post-deployment-incident",
-    "title": "A severe incident within two years of UK deployment",
+    "title": "A severe incident after UK deployment by October 2034",
     "domain": "frontier",
     "severe": true,
     "publicIncident": true,
@@ -589,6 +589,6 @@
     "flagsAdded": [
       "post-deployment-incident-happened"
     ],
-    "headline": "A severe incident involving the deployed system forces an emergency statement to Parliament."
+    "headline": "After deployment, a severe incident involving the system forces an emergency statement to Parliament."
   }
 ]

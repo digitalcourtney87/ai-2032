@@ -12,6 +12,7 @@ export interface ShellChrome {
 
 interface Props {
   chrome?: ShellChrome;
+  sound?: ReactNode;
   /** The steps rail. Left out where there are no steps yet, as on the title screen. */
   steps?: readonly string[];
   stepIndex?: number;
@@ -27,7 +28,7 @@ interface Props {
  * Chrome, an optional compact step index, the inspected page, and an optional status rail.
  * Desktop (`lg+`): 12rem | minmax(0,1fr) | 18rem, dropping the columns not in use. Below that, stacked.
  */
-export function AppShell({ chrome = {}, steps, stepIndex = 0, stepsLabel = "Steps", stepHrefs, status, skip, children }: Props) {
+export function AppShell({ chrome = {}, sound, steps, stepIndex = 0, stepsLabel = "Steps", stepHrefs, status, skip, children }: Props) {
   // Whole class names, so Tailwind finds each one in the source.
   const columns = steps
     ? status ? "lg:grid-cols-[12rem_minmax(0,1fr)_18rem]" : "lg:grid-cols-[12rem_minmax(0,1fr)]"
@@ -40,7 +41,7 @@ export function AppShell({ chrome = {}, steps, stepIndex = 0, stepsLabel = "Step
           {skip.label}
         </a>
       )}
-      <ChromeBar {...chrome} />
+      <ChromeBar {...chrome} sound={sound} />
       <div className={`flex min-h-0 flex-1 flex-col lg:grid ${columns}`}>
         {steps && <StepsRail steps={steps} activeIndex={stepIndex} label={stepsLabel} hrefs={stepHrefs} />}
         <Artboard>{children}</Artboard>

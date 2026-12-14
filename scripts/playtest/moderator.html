@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI 2032 | Moderator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edeae1;color:#17283c;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:1rem}
+header,.bar,.row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid #17283c;padding:.8rem 0}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.25rem;margin:0 0 .6rem}
+h3{font-size:1rem;margin:.6rem 0}p{margin:.4rem 0 .8rem}
+section,details{background:#fffefa;border:1px solid #c7c4b9;padding:1.2rem;margin-top:.85rem}
+section>p:last-child{margin-bottom:0}
+label{display:block;font-weight:600}
+select,input,textarea,button,.file{font:inherit;padding:.6rem .7rem;border:1px solid #6c7580;background:white;color:inherit;border-radius:0;min-height:44px;max-width:100%}
+textarea,input:not([type=checkbox]),select{display:block;width:100%;margin-top:.35rem;font-weight:400}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}
+textarea{resize:vertical}
+button,.file,summary{font-weight:600;cursor:pointer}
+button:disabled{opacity:.53;cursor:default}
+button:hover:enabled,button.active,.primary{background:#183b61;color:white}
+:focus-visible,.file:focus-within{outline:3px solid #db8d10;outline-offset:2px}
+.bar{margin:.7rem 0}
+.small,small{font-size:.875rem;color:#45586a;font-weight:400}
+.tag{font:600 .78rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#1f4e79}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1rem}
+.quote{border-left:3px solid #1f4e79;padding-left:1rem;margin:.8rem 0 1rem;font-size:1.05rem}
+#timer{font:600 2rem ui-monospace,monospace}
+#laps{font:normal .89rem/1.6 ui-monospace,monospace}
+#scores{border-top:4px solid #183b61}
+.stat{padding:.8rem;background:#f0eee6}
+.stat b{font-size:1.65rem;display:block;font-variant-numeric:tabular-nums}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+fieldset:disabled{opacity:.6}
+[hidden]{display:none!important}
+a{color:#184e82}
+.file input{width:1px!important;height:1px;min-height:0;overflow:hidden;position:absolute;opacity:0}
+#message{font-weight:600;color:#703708}
+@media print{.bar,button,header .row,.file,details{display:none}section{break-inside:avoid}body{background:white}}
+</style>
+<main>
+<header><div><div class="tag">AI 2032 / Opening study</div><h1>Moderator notebook</h1></div>
+<div class="row"><button id="save">Export notes</button><label class="file">Open notes<input id="load" type="file" accept=".json"></label></div></header>
+<p class="small">For the moderator only. Keep this off the participant’s screen. Notes stay in this tab until you export them. Reopen the latest JSON file to resume.</p>
+<details><summary>Before you invite anyone</summary>
+<p>Recruit five first-time adults without professional experience in AI policy, government or forecasting. Aim for two phone users and three laptop users. Start each person in a fresh private window with the player file. Check it opens in a browser, especially on a phone. Don’t show the artwork or previews in advance.</p>
+<h3>Invitation to copy</h3>
+<p class="quote">Could you spare 15 minutes to try the opening of a fictional game about decisions on AI? I’m looking for adults who haven’t seen it before. You don’t need specialist knowledge. I’d watch you play on your phone or laptop, then ask a few questions. You can stop at any time. Let me know if you’d like to take part and which device you’d use.</p>
+<p>Keep contact details separate. Use participant codes only. Do not record their screen or audio. Use the game file on their device and this notebook on yours. For a remote session ask them to share only the game window.</p>
+</details>
+<section id="scores"><div class="row"><h2>Opening round</h2><span id="progress" class="tag"></span></div>
+<div id="summary" class="grid"></div><p id="detail" class="small"></p>
+<details><summary>How to interpret this round</summary>
+<p>Look for four of the first five who can explain the trade-off, and four of the first five who saw the second briefing who can identify the connection unaided. Count an answer given after a hint as assisted. Keep unknowns unassessed. If fewer than five see briefing two, add new participants for that check only.</p>
+<p>Keep the original decision to stop, even if a player later accepts an invitation. Compare the reasons for stopping with the moments that confused people. Check for repeated terms and whether an adviser’s performance seemed to favour a policy. This round can identify problems. It cannot establish improvement or measure full-game completion.</p></details>
+</section>
+<nav id="people" aria-label="Sessions" class="bar"></nav>
+<section>
+<div class="tag" id="code"></div>
+<h2>1. Check permission</h2>
+<p class="quote">This game is fictional and uses invented numbers. It includes cyber attacks, an election deepfake and a biological threat. You can stop at any time without giving a reason. May I note your choices, timings and comments without your name to help improve the game?</p>
+<label><input id="consent" type="checkbox"> Eligible adult, agrees to take part and to anonymous notes</label>
+<p class="small">If they decline, end here and leave the slot blank. If they withdraw, clear the session and delete any earlier exports containing it.</p>
+</section>
+<fieldset id="session" disabled>
+<section>
+<h2>2. Observe without helping</h2>
+<div class="grid"><label>Device<select name="device"><option value="">Choose</option><option value="phone">Phone</option><option value="laptop">Laptop</option><option value="other">Other</option></select></label>
+<label>World code from header<input name="seed" maxlength="40" autocomplete="off"></label></div>
+<p class="quote">This is a game about decisions on AI. Play it as you would at home. There is no time limit and no right answer. If a word puzzles you, say so. I’ll note it and explain it at the end.</p>
+<p>Start as the title appears. Mark each button press. Keep the clock out of view. Pause for interruptions. Let them choose whether to continue before asking anything.</p>
+<div class="bar"><output id="timer" aria-live="off">0:00</output><button id="run">Start timer</button><button id="lap" class="primary">Mark start</button><button id="undo">Undo last lap</button></div>
+<div id="laps"></div>
+<p class="small">The final lap ends when the first pause card appears. Aim for about five minutes from the title. If you miss a lap, record what happened below.</p>
+<div class="grid"><label>Signed option<select name="option"><option value="">Unknown</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label>Forecast (%)<input name="forecast" type="number" min="0" max="100" step="1"></label>
+<label>First action at the pause<select name="decision"><option value="">Not recorded</option><option value="go">Keep going</option><option value="stop">Stop here</option><option value="early">Left before choosing</option></select></label></div>
+<label>Words they raised, behaviour and any help or interruption<textarea name="observed" rows="2"></textarea></label>
+</section>
+<section><h2>3. Ask after their choice</h2>
+<div id="first"></div>
+<label>If you had found this on your own at home, would you have kept going now?<textarea name="home" rows="2"></textarea></label>
+<div id="stopped" hidden><label>What made you stop?<textarea name="reason" rows="2"></textarea></label>
+<p>Respect the stop. Ask the closing questions if they wish, then offer a separate look only with permission.</p>
+<p class="quote">You can finish here. Would you like to look at one more briefing separately? It won’t change your first answer.</p></div>
+</section>
+<section><h2>4. Check the next briefing</h2>
+<p>If they chose to continue, let them read the next briefing. If they agreed to a separate look, use Keep going on the same pause card. Never recreate their first decision or point out the reference.</p>
+<label>How did they see the second briefing?<select name="exposure"><option value="">Choose</option><option value="continued">Continued on their own</option><option value="invited">Accepted a separate invitation after stopping</option><option value="unseen">Did not see it</option></select></label>
+<div id="second" hidden></div></section>
+<section><h2>5. Close the session</h2>
+<p>Ask once. Record their words before choosing a category. If they want to leave, finish immediately.</p>
+<div id="close"></div>
+<label>Did it feel like a test with right answers, or a score to beat?<textarea name="score" rows="2"></textarea></label>
+<label>Was there a word or a screen you did not understand?<textarea name="friction" rows="2"></textarea></label>
+<label>Would you play again, or send it to someone?<textarea name="again" rows="2"></textarea></label>
+<p class="small">Thank them, answer their questions and close the player window. Mark the session complete and export your notes. Delete the file when the research is finished.</p>
+</section>
+</fieldset>
+<div class="bar"><button id="finish" class="primary">Complete session</button><button id="clear">Clear this session</button><button id="extra">Add extra player</button></div>
+<p id="message" role="status"></p>
+</main>
+<!-- SCRIPT -->
+</html>

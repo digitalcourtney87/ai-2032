@@ -2,13 +2,13 @@
   "id": "attribution-gap",
   "date": "2027-01",
   "title": "The Attribution Gap",
-  "briefing": "A UK logistics firm is breached. Responders say an AI agent executed most of the intrusion. The developer disputes the figure and outside experts split on how autonomous it was.",
+  "briefing": "A UK logistics firm has been hacked. Investigators say AI carried out most of the attack. The developer disputes that account. Experts disagree about how much direction the AI needed from people.",
   "isCrisis": false,
   "domain": "cyber",
   "evidenceStrength": "moderate",
   "severity": "high",
   "forecast": {
-    "question": "Chance of a disruptive AI-enabled attack on UK critical infrastructure by the end of 2029.",
+    "question": "What is the chance that an attack using AI will disrupt critical UK infrastructure by the end of 2029?",
     "resolvesBy": "2029-12",
     "resolution": {
       "eventId": "infra-attack"
@@ -25,7 +25,7 @@
   },
   "adviserViews": {
     "shah": {
-      "stance": "The autonomy figure is contested; do not price a disputed number as fact. Get the reporting first.",
+      "stance": "We don’t know how much the AI did on its own. Get reports from more firms before we draw conclusions.",
       "recommends": "A"
     },
     "harcourt": {
@@ -33,11 +33,11 @@
       "recommends": "C"
     },
     "chen": {
-      "stance": "Market-access conditions will cost us launches. A reporting pact gets the data without the delay.",
+      "stance": "Extra checks could delay UK launches. Ask companies to share reports while keeping the market open.",
       "recommends": "A"
     },
     "okafor": {
-      "stance": "Operators outside government carry this risk too, and most cannot afford to defend themselves.",
+      "stance": "Operators outside government face this risk too. Some can’t afford the tools they need.",
       "recommends": "D"
     }
   },
@@ -92,7 +92,7 @@
     },
     {
       "id": "B",
-      "text": "Agent security standards for all government procurement.",
+      "text": "Set security standards for AI agents bought by government.",
       "lever": "procurement",
       "politicalCost": 3,
       "restrictive": true,
@@ -116,11 +116,11 @@
       "flagsRemoved": [],
       "queues": [],
       "requires": [],
-      "headline": "Government sets agent security standards for everything it buys; the private sector is not covered."
+      "headline": "The government sets security standards for the AI agents it buys. The new rules do not cover private buyers."
     },
     {
       "id": "C",
-      "text": "Pre-deployment cyber evaluation as a condition of UK market access.",
+      "text": "Require a cyber safety test before AI systems can enter the UK market.",
       "lever": "marketAccess",
       "politicalCost": 4,
       "restrictive": true,
@@ -179,7 +179,7 @@
     },
     {
       "id": "D",
-      "text": "Fund defensive AI tooling for infrastructure operators.",
+      "text": "Fund AI tools to help essential services defend themselves.",
       "lever": "publicInvestment",
       "politicalCost": 3,
       "restrictive": false,
@@ -206,9 +206,9 @@
     }
   ],
   "evidencePanel": {
-    "known": "An AI model automated most of a real intrusion lifecycle in a case reported in 2025.",
-    "unknown": "How much of that operation was truly autonomous rather than human-directed.",
-    "whyItMatters": "The autonomy fraction changes how far ahead of defence the offence sits.",
+    "known": "In 2025, Anthropic reported that AI carried out much of a cyber espionage campaign under human direction.",
+    "unknown": "How far that case represents other attacks, including the fictional one in this briefing.",
+    "whyItMatters": "If attackers can do more with less human effort, defenders may face more incidents. Additional checks can also delay access to useful tools.",
     "sources": [
       {
         "label": "Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign (2025)",

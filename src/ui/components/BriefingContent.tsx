@@ -13,6 +13,24 @@ interface Props {
   scenario: PublicScenario;
   /** Show each adviser's forecast on their card. Only after the player's own forecast is locked. */
   showForecasts?: boolean;
+  omitAssessment?: boolean;
+  children?: React.ReactNode;
+  memoriesInStory?: boolean;
+}
+
+export function Assessment({ view, scenario }: Pick<Props, "view" | "scenario">) {
+  const crisis = scenario.isCrisis;
+  const assessment = view.intel.find((r) => r.turn === view.turn && r.source === "briefing" && r.scenarioId === scenario.id);
+  if (!assessment) return null;
+  return (
+    <section aria-label="Assessment" className="border-l-2 border-ink pl-4">
+      <h2 className="text-sm font-semibold">{crisis ? "Unconfirmed report" : "What your analysts think"}</h2>
+      <p className="mt-1">{assessment.text}</p>
+      {!crisis && (
+        <p className="mt-1 text-xs text-muted">{ASSESSMENT_CAVEAT}</p>
+      )}
+    </section>
+  );
 }
 
 /**
@@ -21,9 +39,8 @@ interface Props {
  * has met each backer). No plate and no way on, so the same body can be shown again,
  * folded, on the forecast and decision steps.
  */
-export function BriefingContent({ view, scenario, showForecasts = false }: Props) {
+export function BriefingContent({ view, scenario, showForecasts = false, omitAssessment = false, children, memoriesInStory }: Props) {
   const ctx = view.current!;
-  const assessment = view.intel.find((r) => r.turn === view.turn && r.source === "briefing" && r.scenarioId === scenario.id);
   // Earlier turns only: on the decision step this turn's commissioned analysis is shown above the options.
   const earlier = view.intel.filter((r) => r.turn < view.turn);
   const crisis = scenario.isCrisis;
@@ -40,16 +57,9 @@ export function BriefingContent({ view, scenario, showForecasts = false }: Props
         </p>
       )}
 
-      {assessment && (
-        <section aria-label="Assessment" className="border-l-2 border-ink pl-4">
-          <h2 className="text-sm font-semibold">{crisis ? "Unconfirmed report" : "What your analysts think"}</h2>
-          <p className="mt-1">{assessment.text}</p>
-          {!crisis && (
-            <p className="mt-1 text-xs text-muted">{ASSESSMENT_CAVEAT}</p>
-          )}
-        </section>
-      )}
+      {!omitAssessment && <Assessment view={view} scenario={scenario} />}
 
+      {children}
       <section aria-label="Advisers" className="space-y-4">
         <h2 className="text-sm font-semibold">
           {crisis ? `Your advisers are in open disagreement: ${positions} different recommendations` : "Your advisers"}
@@ -68,7 +78,7 @@ export function BriefingContent({ view, scenario, showForecasts = false }: Props
               stance={stance}
               recommends={recommends}
               recommendsText={scenario.choices.find((c) => c.id === recommends)?.text ?? ""}
-              memory={ctx.adviserMemory[id]}
+              memory={memoriesInStory ? null : ctx.adviserMemory[id]}
               forecast={showForecasts ? ctx.adviserForecasts[id] : undefined}
             />
           );
