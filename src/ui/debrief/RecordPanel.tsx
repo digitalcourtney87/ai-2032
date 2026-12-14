@@ -1,3 +1,4 @@
+import { compositeValue } from "./copy";
 import { METRIC_LABEL } from "../format";
 import { pub } from "../useGame";
 import type { DisplayedState, MetricKey } from "../../engine";
@@ -34,18 +35,18 @@ export function RecordPanel({ view }: { view: DisplayedState }) {
         {(["control", "prosperity", "legitimacy"] as const).map((key) => (
           <div key={key}>
             <dt className="capitalize text-muted">{key}</dt>
-            <dd className="font-mono text-2xl font-semibold">{Math.round(debrief.composites[key])}</dd>
+            <dd className="font-mono text-2xl font-semibold">{compositeValue(debrief.composites[key])}</dd>
           </div>
         ))}
       </dl>
       <p className="text-sm text-muted">
         Control averages National Security, State Capacity and 100 minus Systemic Risk. Prosperity averages Economy, Innovation and Social
-        Stability. Legitimacy is Public Trust. An ending needs 55 on a composite to count it as secured.
+        Stability. Legitimacy is Public Trust. Under this game’s assumptions, the usual targets are 55 for Control and 55 for Prosperity. Public Trust is scored separately.
       </p>
 
       <section aria-label="Further reading">
         <h3 className="font-semibold">Further reading for {ending?.title}</h3>
-        <p className="text-sm text-muted">Where the evidence is contested, a source that supports this ending&rsquo;s concern is paired with one that challenges it.</p>
+        <p className="text-sm text-muted">These sources explain the arguments behind your ending. Each note says what the source covers.</p>
         <ul className="mt-2 space-y-3 text-sm">
           {ending?.furtherReading.map((source) => (
             <li key={source.url}>

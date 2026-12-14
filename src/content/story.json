@@ -1,0 +1,27 @@
+{
+  "appointment": "You’ll lead the Frontier Technology Risk Unit. Hear your four advisers, then tell me what you recommend and what would change your mind.",
+  "septemberReview": {
+    "A": { "speaker": "shah", "prompt": "We backed researchers who wanted to study an open model. How could an independent team check whether this new system behaves differently during a test?" },
+    "B": { "speaker": "harcourt", "prompt": "You asked for a chance to test a model before release. If a system can tell when we’re testing it, what would convince you to let it go ahead?" },
+    "C": { "speaker": "chen", "prompt": "We drew a line around government and essential services. Would you draw it in the same place for a system whose test results we can’t explain?" },
+    "D": { "speaker": "okafor", "prompt": "We asked our allies to agree when a model should be released. What would you tell them now that the same system gives us two different pictures of its ability?" }
+  },
+  "finalMeeting": {
+    "A": "In our first meeting you asked developers to report incidents. What would you need to know about this model before anyone has an incident to report?",
+    "B": "You started with rules for the systems government buys. A business owner asks me what protection she gets. What can I tell her today?",
+    "C": "At our first meeting you called for tests before a system could enter the UK market. This model passed its tests. What does that settle for you?",
+    "D": "You started by backing the people who keep our essential services running. If you were sitting in their control room today, what would you want from us?"
+  },
+  "handover": {
+    "A": "You gave the model the go-ahead. What would make you call the developer back and ask them to stop?",
+    "B": "You allowed deployment under strict controls. Which condition would you check first, and who would you trust to check it?",
+    "C": "We held off deploying the system. What would you need to see before you let it go ahead?",
+    "D": "Our allies agreed to pause. What evidence should we all review before lifting it?",
+    "E": "You ruled out deployment in the UK. What would you say to a hospital that wanted to use the model for research?"
+  },
+  "failedHandover": {
+    "C": "Ministers agreed to wait, then approved the system as the economy weakened. Would you still defend your original advice?",
+    "D": "Our allies declined. How long would you keep the UK pause in place?"
+  },
+  "reflection": "What would you say now to someone who disagreed with you then?"
+}

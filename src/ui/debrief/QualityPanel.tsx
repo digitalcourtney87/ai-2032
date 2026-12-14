@@ -38,7 +38,9 @@ export function QualityPanel({ view, soundness, onRetry }: Props) {
           const luck = debrief.luck[index]!;
           const position = positions[index];
           const chosen = scenario?.choices.find((c) => c.id === record.choiceId);
-          const causes = record.oddsAtTheTime.filter((o) => Math.round(o.before * 100) !== Math.round(o.probability * 100));
+          const causes = record.oddsAtTheTime.filter((o) =>
+            luck.links.some(link => link.kind === "event" && link.id === o.eventId) &&
+            Math.round(o.before * 100) !== Math.round(o.probability * 100));
           return (
             <li key={record.turn} className="border-l-2 border-rule pl-4" data-testid="decision-review">
               <h3 className="font-semibold">{chosen?.text ?? `Option ${record.choiceId}`}</h3>
@@ -53,7 +55,19 @@ export function QualityPanel({ view, soundness, onRetry }: Props) {
               {!position && !failed && (
                 <p className="mt-1 font-mono text-lg" data-testid="luck-tag">{SOUNDNESS_WEIGHING}</p>
               )}
-              {!record.succeeded && <p className="text-sm">The option did not take effect: its conditions were not met, and the cost was still paid.</p>}
+              {!record.succeeded && <p className="text-sm">The plan fell short of its aim. You still paid the political cost.</p>}
+              {record.requirements && (
+                <div className="mt-2 text-sm">
+                  <p>Under this game’s assumptions, these conditions applied when you decided.</p>
+                  <ul className="list-disc pl-5">
+                    {record.requirements.map(({ condition, met, value }, i) => (
+                      <li key={i}>
+                        {describeConditions([condition])}{value !== undefined ? ` (then ${value})` : ""}. {met ? "Met." : "Unmet."}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {position && <p className="mt-1 text-sm">{soundSentence(position.sound, position.rank, position.of)}</p>}
               <details className="mt-1 text-sm">
                 <summary className="cursor-pointer py-1 font-semibold">

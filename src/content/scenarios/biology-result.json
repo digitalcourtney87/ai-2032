@@ -1,14 +1,14 @@
 {
   "id": "biology-result",
   "date": "2028-06",
-  "title": "The Biology Result",
-  "briefing": "Government researchers find that a frontier model substantially helps postgraduate biologists troubleshoot hard laboratory procedures. It does not design a viable weapon. Agencies warn that the expertise barrier may be falling.",
+  "title": "AI in a biology study",
+  "briefing": "Government researchers report that advanced AI helped postgraduate biologists solve difficult problems in a study. Agencies disagree about how much this changes the risk of misuse.",
   "isCrisis": false,
   "domain": "bio",
   "evidenceStrength": "moderate",
   "severity": "catastrophic",
   "forecast": {
-    "question": "Chance an AI-assisted biological plot reaches the acquisition stage in an allied country by 2032.",
+    "question": "Chance that people planning a biological attack in an allied country use AI and try to obtain materials by October 2032.",
     "resolvesBy": "2032-10",
     "resolution": {
       "eventId": "bio-plot"
@@ -20,12 +20,12 @@
         "seedFact": "bioUpliftReal"
       }
     ],
-    "leansTrue": "The help the model gives is of the kind that has historically separated failed attempts from successful ones. Agencies judge the uplift is probably real.",
-    "leansFalse": "The help the model gives is real but sits alongside barriers it does not touch, such as materials and tacit skill. Agencies judge the uplift is probably marginal."
+    "leansTrue": "Analysts think the help seen in the study could make misuse more likely. They are uncertain how large the effect would be.",
+    "leansFalse": "Analysts think the results may have little effect on the overall risk of misuse. They are uncertain how well the study reflects real situations."
   },
   "adviserViews": {
     "shah": {
-      "stance": "One study, postgraduates, no weapon. Fund proper uplift trials with a fixed decision date and act on the result.",
+      "stance": "One study with postgraduates leaves questions open. Test how much difference the AI makes and set a date to act on the results.",
       "recommends": "A"
     },
     "harcourt": {
@@ -33,7 +33,7 @@
       "recommends": "C"
     },
     "chen": {
-      "stance": "Life sciences is the one sector where we lead. Tier the access so verified researchers lose nothing.",
+      "stance": "Keep access open to verified researchers so useful work can continue.",
       "recommends": "B"
     },
     "okafor": {
@@ -44,7 +44,7 @@
   "choices": [
     {
       "id": "A",
-      "text": "Fund wet-lab uplift studies with a fixed decision date.",
+      "text": "Fund studies of how much AI helps and set a date to review the results.",
       "lever": "publicInvestment",
       "politicalCost": 2,
       "restrictive": false,
@@ -93,11 +93,11 @@
         }
       ],
       "requires": [],
-      "headline": "Government funds controlled uplift studies and commits to a decision date."
+      "headline": "Government funds further studies and sets a date to decide what to do."
     },
     {
       "id": "B",
-      "text": "Tiered access: verified researchers keep full capability.",
+      "text": "Reserve full access for verified researchers.",
       "lever": "marketAccess",
       "politicalCost": 4,
       "restrictive": true,
@@ -215,9 +215,9 @@
     }
   ],
   "evidencePanel": {
-    "known": "A 2024 red-team study found that models of that generation did not measurably raise attack-planning risk. Two years of government testing since then show how quickly that judgement is being tested.",
-    "unknown": "Whether help with laboratory troubleshooting removes a real barrier or one of many.",
-    "whyItMatters": "The consequence is catastrophic and the probability is unknown, which is the precaution problem in one line.",
+    "known": "A 2024 RAND study found no statistically significant increase in risk on the planning task it tested. Later government evaluations cover different models and tasks.",
+    "unknown": "Whether the result in this fictional study would translate into a greater risk of harm.",
+    "whyItMatters": "Acting early could reduce a serious risk. Broad restrictions could also slow legitimate research.",
     "sources": [
       {
         "label": "RAND, The Operational Risks of AI in Large-Scale Biological Attacks (2024)",
@@ -226,7 +226,7 @@
       },
       {
         "label": "AISI, Frontier AI Trends Report (2025)",
-        "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+        "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
         "reviewed": "2026-09-18"
       },
       {

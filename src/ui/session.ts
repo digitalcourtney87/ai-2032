@@ -1,6 +1,7 @@
 // Private session: the game, decision snapshots and the last completed turn.
 // Raw state stays inside this module and useGame; screens never import it.
 
+import type { SignedChoice } from "./crisisPreview";
 import { createGame, displayed, reduce, type Action, type Content, type DisplayedState, type GameState, type Track } from "../engine";
 
 export interface CompletedTurn {
@@ -14,6 +15,7 @@ export interface Session {
   game: GameState | null;
   completed: CompletedTurn | null;
   decisionStates: GameState[];
+  signed: SignedChoice[];
 }
 
 export interface GameSession {
@@ -27,7 +29,7 @@ export interface GameSession {
   completeFinal(session: Session, choiceId: string): Session;
 }
 
-const EMPTY: Session = { game: null, completed: null, decisionStates: [] };
+const EMPTY: Session = { game: null, completed: null, decisionStates: [], signed: [] };
 
 function step(session: Session, action: Action, content: Content): Session {
   const game = session.game;
@@ -40,9 +42,12 @@ function step(session: Session, action: Action, content: Content): Session {
   const scenarioId = before.current?.scenarioId;
   if (!scenarioId) throw new Error("ADVANCE needs a turn in progress");
   const next = reduce(game, action, content);
+  const choiceId = before.current?.choiceId;
+  if (!choiceId) throw new Error("A completed turn needs a signed choice");
   return {
     game: next,
     decisionStates,
+    signed: [...session.signed, { scenarioId, choiceId, turn: before.turn }],
     completed: { turn: before.turn, scenarioId, before, after: displayed(next) },
   };
 }
@@ -56,7 +61,7 @@ export function createSession(content: Content): GameSession {
 
   return {
     empty: () => EMPTY,
-    start: (seedCode) => ({ game: createGame(seedCode, content), completed: null, decisionStates: [] }),
+    start: (seedCode) => ({ game: createGame(seedCode, content), completed: null, decisionStates: [], signed: [] }),
     apply,
     forecast: (session, value) => apply(session, [{ type: "FORECAST", value }]),
     buyInfo: (session) => apply(session, [{ type: "BUY_INFO" }]),

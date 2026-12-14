@@ -128,7 +128,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expectNoSeriousViolations(page, "first-decision pause with Stop here open");
     await page.getByRole("button", { name: LABEL.keepGoing }).click();
 
-    await playUntil(page, "The Deepfake Election");
+    await playUntil(page, "The Election Recording");
     await expectNoSeriousViolations(page, "crisis briefing");
     await toDecision(page);
     await expectNoSeriousViolations(page, "crisis decision");

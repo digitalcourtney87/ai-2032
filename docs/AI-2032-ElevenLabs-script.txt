@@ -1,0 +1,71 @@
+AI 2032
+Voice recording script for ElevenLabs
+Five voices • Seven separate clips • British English
+
+Copy only the paragraph beneath each file name into ElevenLabs. The directions above each file name are for casting and performance. Keep the same voice for both James clips and both presenter clips. Save each take separately, with no music or added effects.
+
+Read 2027 as “twenty twenty-seven” and AI as “A I”. If a voice misreads either, spell it out in the generation text. The words below match the game captions.
+
+
+THE INCIDENT  |  June 2029
+
+A major incident has disrupted UK services. Ministers want an answer today. Two senior advisers are speaking to you across a small meeting table. Both know the stakes. Give them equal authority. Either line can play first.
+
+01   Dr Maya Shah, Chief Scientist
+A measured, conversational British voice. You know what James is about to argue. Take a beat after “this”. Put a little weight on “one incident”, then slow down slightly as you explain what remains uncertain.
+
+incident-shah-pact.wav
+James will say the 2027 pact caused this. From one incident, nobody in this room can know whether evaluation at the border would have stopped it.
+
+
+02   James Harcourt, National Security Adviser
+A low, steady British voice. You remember the meeting clearly. Stress “before”. Let the silence between sentences carry the frustration. Say “We chose” quietly, taking your share of responsibility.
+
+incident-harcourt-pact.wav
+In 2027 I asked for evaluation before market access. We chose a reporting pact.
+
+
+03   James Harcourt, alternate decision
+Use the same voice and microphone distance as 02. You are recalling a specific warning. Land gently on “optional”. This line replaces 02 if the player welcomed the release and the reporting pact does not apply.
+
+incident-harcourt-release.wav
+In 2027 we welcomed the open-weight release. I said then that every safeguard on it was optional.
+
+
+GRADUATE JOBS  |  Fictional news bulletin, October 2028
+
+The four clips play in sequence. Aim for 15 seconds overall. Give the two interviewees equal time. If a line runs slightly long, keep the natural delivery. The times below are the planned lengths of the shots.
+
+04   Presenter, opening  |  0:00 to 0:03.5
+An experienced UK radio newsreader. Start cleanly, as if coming straight from another story. Let “fewer graduates” carry the news.
+
+jobs-01-presenter.wav
+Large professional services firms are hiring fewer graduates.
+
+
+05   Hiring manager  |  0:03.5 to 0:07.5
+A working manager giving a quick interview in the office. Friendly, matter-of-fact, with a little relief at the time saved. Light emphasis on “same work”.
+
+jobs-02-manager.wav
+With AI, we can finish the same work sooner.
+
+
+06   Graduate  |  0:07.5 to 0:11.5
+A young British adult speaking to the interviewer. You have sent off another application. You genuinely want an answer. Keep “Where do I learn” direct and let a little frustration surface on “beginners”.
+
+jobs-03-graduate.wav
+Where do I learn the job if nobody hires beginners?
+
+
+07   Presenter, close  |  0:11.5 to 0:15
+Return to the voice from 04. Give both facts equal weight, with a short pause between them. End calmly.
+
+jobs-04-presenter.wav
+Productivity is rising. Unemployment remains steady.
+
+
+LISTENING CHECK
+
+Play Shah and Harcourt in both orders. Do they sound like colleagues in the same room? Does either performance tell you whom to believe?
+
+Play the four bulletin clips together. Can you distinguish the presenter, manager and graduate without looking at their labels? Check that the last word of each interview comes through clearly.

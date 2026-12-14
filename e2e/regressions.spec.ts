@@ -6,14 +6,14 @@ import { finishTurn, LABEL, playTurn, scenarioTitle, startGame, toDecision } fro
 
 test("commissioning analysis after picking an option it makes unaffordable clears the pick instead of crashing", async ({ page }) => {
   // Seed STALE-PICK: buying analysis and taking C, D and B on turns 1 to 3 leaves
-  // exactly 5 Political Capital on turn 4, The Graduate Collapse, where option C costs 5.
+  // exactly 5 Political Capital on turn 4, The Fall in Graduate Hiring, where option C costs 5.
   await startGame(page, "STALE-PICK");
   for (const prefer of ["C", "D", "B"]) {
     await toDecision(page);
     await page.getByRole("button", { name: /^Commission analysis/ }).click();
     await finishTurn(page, { prefer });
   }
-  expect(await scenarioTitle(page)).toBe("The Graduate Collapse");
+  expect(await scenarioTitle(page)).toBe("The Fall in Graduate Hiring");
   await toDecision(page);
   await page.locator("#choice-C").check();
   await expect(page.getByRole("button", { name: "Confirm option C" })).toBeEnabled();
@@ -27,7 +27,7 @@ test("commissioning analysis after picking an option it makes unaffordable clear
 
   // The player can still take an option they can afford, and the game goes on.
   expect(await finishTurn(page, { prefer: "D" })).toBe("D");
-  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("The Graduate Collapse");
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("The Fall in Graduate Hiring");
 });
 
 test("the final turn never lists an investment step, even on its consequences", async ({ page }) => {

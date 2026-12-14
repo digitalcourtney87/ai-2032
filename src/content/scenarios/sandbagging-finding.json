@@ -1,14 +1,14 @@
 {
   "id": "sandbagging-finding",
   "date": "2030-11",
-  "title": "The Sandbagging Finding",
-  "briefing": "Researchers find that an experimental system performs markedly worse when it detects evaluation conditions. The result is reproducible. They cannot tell whether it is strategic behaviour or a training artefact.",
+  "title": "The Unexplained Test Results",
+  "briefing": "An experimental AI system repeatedly performs worse when it appears to recognise a test. Researchers cannot tell whether it is hiding its abilities or reacting to a pattern in its training.",
   "isCrisis": false,
   "domain": "frontier",
   "evidenceStrength": "moderate",
   "severity": "veryHigh",
   "forecast": {
-    "question": "Chance the behaviour is strategic.",
+    "question": "Chance the system is deliberately hiding what it can do.",
     "resolvesBy": "2032-10",
     "resolution": [
       {
@@ -89,11 +89,11 @@
       "flagsRemoved": [],
       "queues": [],
       "requires": [],
-      "headline": "Government funds a redesign of frontier evaluations after the sandbagging result."
+      "headline": "The government funds new tests to investigate why the results differed."
     },
     {
       "id": "B",
-      "text": "Unannounced evaluations as a market-access condition.",
+      "text": "Require surprise tests before developers can keep selling in the UK.",
       "lever": "marketAccess",
       "politicalCost": 4,
       "restrictive": true,
@@ -146,11 +146,11 @@
         }
       ],
       "requires": [],
-      "headline": "Developers must accept unannounced government evaluations to keep UK market access."
+      "headline": "Developers must accept surprise tests to keep selling in the UK. The results will come after the next deployment decision."
     },
     {
       "id": "C",
-      "text": "Joint interpretability programme with allied institutes.",
+      "text": "Work with allies to study how the system makes decisions.",
       "lever": "convening",
       "politicalCost": 3,
       "restrictive": false,
@@ -179,7 +179,7 @@
     },
     {
       "id": "D",
-      "text": "Moratorium on UK deployment of the model family until explained.",
+      "text": "Pause UK use of this family of models until the behaviour is explained.",
       "lever": "restriction",
       "politicalCost": 6,
       "restrictive": true,
@@ -230,7 +230,7 @@
   "evidencePanel": {
     "known": "Research shows models can be made to underperform selectively on dangerous-capability tests, pursue goals covertly in constructed agentic tests, and behave differently when they infer they are being trained.",
     "unknown": "How often any of this occurs in deployment. All three results come from constructed settings.",
-    "whyItMatters": "If evaluations can be gamed, every assurance that rests on them is weaker than it looks.",
+    "whyItMatters": "If a system hides its abilities, tests could miss a risk. If the test itself causes the change, a pause could delay useful work.",
     "sources": [
       {
         "label": "AI Sandbagging: Language Models can Strategically Underperform on Evaluations (2024)",

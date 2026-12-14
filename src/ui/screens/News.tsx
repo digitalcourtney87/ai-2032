@@ -11,6 +11,8 @@ interface Props {
   consequences: TurnConsequences;
   /** True after the final ADVANCE, when the debrief is waiting. */
   over: boolean;
+  headlineFirst?: boolean;
+  preview?: boolean;
   /** The turn that has just resolved. */
   resolvedTurn: number;
   onContinue: () => void;
@@ -22,34 +24,36 @@ interface Props {
  * comes from the completed-turn record via `consequencesOf`. Nothing here reads
  * debrief fields even when the after-view already carries them.
  */
-export function News({ consequences, over, resolvedTurn, onContinue }: Props) {
+export function News({ consequences, preview, headlineFirst, over, resolvedTurn, onContinue }: Props) {
   const headlines = consequences.news;
   const changed = consequences.measured.filter((m) => m.delta !== 0);
   const unchanged = consequences.measured.filter((m) => m.delta === 0).map((m) => m.metric);
   // A window can outlast the game: never promise more turns than are left.
   const turnsLeft = pub.totalTurns - resolvedTurn;
 
+  const decision = consequences.chose && (
+    <section aria-labelledby="news-decision">
+      <h2 id="news-decision" className="text-xl">Your decision</h2>
+      <p className="mt-2">{chosenLine(consequences.chose.id, consequences.chose.text)}</p>
+      <p className="mt-1 text-sm text-muted">{spentLine(consequences.chose, pub.infoCost)}</p>
+      {consequences.investment && <p className="mt-1 text-sm">{investmentPointLine(consequences.investment)}</p>}
+    </section>
+  );
+
   return (
     <div className="space-y-8">
-      {consequences.chose && (
-        <section aria-labelledby="news-decision">
-          <h2 id="news-decision" className="text-xl">Your decision</h2>
-          <p className="mt-2">{chosenLine(consequences.chose.id, consequences.chose.text)}</p>
-          <p className="mt-1 text-sm text-muted">{spentLine(consequences.chose, pub.infoCost)}</p>
-          {consequences.investment && <p className="mt-1 text-sm">{investmentPointLine(consequences.investment)}</p>}
-        </section>
-      )}
+      {!headlineFirst && decision}
 
       <section aria-labelledby="news-noticed">
         <h2 id="news-noticed" className="text-xl">What the world noticed</h2>
         <div aria-live="polite">
           {headlines.decision && (
             <>
-              <h3 className="mt-3 text-sm font-semibold">{DECISION_AS_REPORTED}</h3>
+              <h3 className="mt-3 text-sm font-semibold">{over ? "Your October 2032 decision and its outcome" : DECISION_AS_REPORTED}</h3>
               <p className="mt-1 border-l-2 border-ink pl-4 text-lg">{headlines.decision}</p>
             </>
           )}
-          <h3 className="mt-4 text-sm font-semibold">{ALSO_REPORTED}</h3>
+          <h3 className="mt-4 text-sm font-semibold">{over ? "Further reports through October 2034" : ALSO_REPORTED}</h3>
           {headlines.elsewhere.length > 0 ? (
             <ul className="mt-1 space-y-3">
               {headlines.elsewhere.map((headline, index) => (
@@ -84,6 +88,8 @@ export function News({ consequences, over, resolvedTurn, onContinue }: Props) {
         ))}
       </section>
 
+      {headlineFirst && decision}
+
       <section aria-labelledby="news-measured">
         <h2 id="news-measured" className="text-xl">What you can measure now</h2>
         <p className="mt-2 text-sm text-muted">{measuredCaption(over)}</p>
@@ -109,7 +115,7 @@ export function News({ consequences, over, resolvedTurn, onContinue }: Props) {
         </section>
       )}
 
-      <Button onClick={onContinue}>{over ? "Read your debrief" : "Next briefing"}</Button>
+      <Button onClick={onContinue}>{preview ? "Back to the start" : over ? "Read your debrief" : "Next briefing"}</Button>
     </div>
   );
 }

@@ -147,6 +147,8 @@ export interface Choice {
   /** ext: an option that can fail. The cost is paid either way (Scenario 2 B, the final decision). */
   succeedsWhen?: Condition[];
   onFailure?: { effects: Effects; flagsAdded: string[]; queues: QueueSpec[]; headline: string };
+  /** First matching public account of a successful choice. Only its text leaves the engine. */
+  headlineVariants?: { when: Condition[]; headline: string }[];
   /** ext: what the world noticed about this decision. */
   headline: string;
 }
@@ -267,6 +269,8 @@ export interface DecisionRecord {
   /** ext: bookkeeping the debrief needs. */
   turn: number;
   succeeded: boolean;
+  /** Frozen before the choice and investment, visible only in the debrief. */
+  requirements?: { condition: Condition; met: boolean; value?: number }[];
   costPaid: number;
   /** Options that stayed locked this turn, for the "What you never saw" panel. */
   lockedChoiceIds: string[];

@@ -229,3 +229,66 @@ input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signed-policy {
+    animation: file-policy 200ms ease-out;
+  }
+  @keyframes file-policy {
+    from { transform: translateY(-0.4rem); }
+    to { transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bulletin-scene .bulletin-stamp {
+    transform-origin: 221px 128px;
+    animation: stamp-report 900ms ease-in both;
+  }
+  .bulletin-scene .bulletin-cv {
+    animation: post-cv 2.3s ease-in-out both;
+  }
+  .bulletin-scene[data-playing="false"] * {
+    animation-play-state: paused;
+  }
+  @keyframes stamp-report {
+    0%, 70% { opacity: 0; transform: scale(1.45); }
+    90% { opacity: 1; transform: scale(0.97); }
+    100% { transform: scale(1); }
+  }
+  @keyframes post-cv {
+    0%, 25% { transform: translateY(-12px); }
+    100% { transform: translateY(13px); }
+  }
+}
+
+/* Every date, control and outcome is present from the first frame. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .chapter-rule, .finale-rule {
+    transform-origin: left;
+    animation: draw-rule 520ms ease-out both;
+  }
+  .chapter time:last-child {
+    animation: chapter-date 420ms ease-out both;
+  }
+  .finale-scene {
+    animation: reveal-landscape 950ms cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes draw-rule {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes chapter-date {
+    from { transform: translateX(-0.55rem); }
+    to { transform: translateX(0); }
+  }
+  @keyframes reveal-landscape {
+    from { clip-path: inset(44% 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+.portrait-sheet {
+  width: 201%;
+  height: 201%;
+}

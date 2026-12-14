@@ -177,7 +177,7 @@ test("no text in the game is smaller than 12px", async ({ page }) => {
   await startGame(page, "LABELS-1");
   await playTurn(page);                                                     // turn 2's briefing lists what turn 1 told you
   await expectNoTextUnder12px(page, "second briefing");
-  await playUntil(page, "The Deepfake Election");                          // a crisis turn shows the clock
+  await playUntil(page, "The Election Recording");                          // a crisis turn shows the clock
   await expectNoTextUnder12px(page, "crisis briefing");
   await toDecision(page);
   await expectNoTextUnder12px(page, "crisis decision");
@@ -196,7 +196,7 @@ test("the title screen has no steps rail", async ({ page }) => {
 
 /** The same words describe the page to search engines and to link previews in chat apps. */
 const DESCRIPTION =
-  "A browser game about the benefits and dangers of AI. Govern as a fictional UK official from 2026 to 2032 and see what might change your mind. About 25 minutes.";
+  "A browser game about the benefits and dangers of AI. Govern as a fictional UK official from 2027 to 2032 and see what might change your mind. About 25 minutes.";
 
 test("a shared link carries a plain description for link previews", async ({ page }) => {
   await page.goto("/");
@@ -558,11 +558,11 @@ test("the pause puts Keep going first, recaps turn 1 from what the player saw, a
 
   // Every option alike, each with its backers; the player's own marked in words, not by colour alone.
   await expect(page.getByText("Option B (your choice).")).toBeVisible();
-  await expect(page.getByText("Agent security standards for all government procurement.")).toBeVisible();
+  await expect(page.getByText("Set security standards for AI agents bought by government.")).toBeVisible();
   await expect(page.getByText("No adviser backs this option.")).toBeVisible();
   await expect(page.getByText("Backed by Dr Maya Shah and Amelia Chen.")).toBeVisible();
   // Turn 1's question and forecast, read from the snapshot: the live view has already moved on to turn 2.
-  await expect(page.getByText("Chance of a disruptive AI-enabled attack on UK critical infrastructure by the end of 2029.")).toBeVisible();
+  await expect(page.getByText("What is the chance that an attack using AI will disrupt critical UK infrastructure by the end of 2029?")).toBeVisible();
   await expect(page.getByText("You said 35%.")).toBeVisible();
   await expect(page.getByText("What would you need to see to move your forecast up or down?")).toBeVisible();
 

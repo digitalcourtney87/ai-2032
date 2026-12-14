@@ -2,6 +2,16 @@
 
 How to run the newcomer playtest (the playtest row in `DECISIONS.md` section F) and check the game against its time budget. Both need people: the automated gates cannot measure reading speed, understanding, or whether someone wants to keep playing. Until a round has been run and reported in [docs/plan.md](plan.md), these items stay open.
 
+## Five-player opening test
+
+Run this short round before the full ten-player test below. Use the local recruitment pack for introductions, local groups and screening. Allow 15 minutes each. Aim for two phone players. Keep the original five in the results, including anyone who chooses to stop.
+
+1. For the December opening round, use the existing files. Rebuilding the study from the current source would change the questions. Use `npm run build && node scripts/pack-preview.mjs --full-game` only for the separate full-game candidate. Open `preview.local/AI-2032-Moderator.html` privately. Ask for permission before taking any notes.
+2. Open only `preview.local/players/AI-2032-Playtest.html` for each player in a fresh private window. On a phone, test access in advance. On trusted Wi-Fi you can run `python3 -m http.server 4173 --directory preview.local/players` from the project root and open `http://<laptop-LAN-IP>:4173/AI-2032-Playtest.html` in the phone browser. Stop the server with Ctrl+C afterwards. Keep the notebook and exports outside the served folder.
+3. Follow the notebook prompts. Observe the choice to continue before asking about the decision. Keep separately invited views of the next briefing distinct. Additional players can fill gaps in the second briefing sample only.
+4. In the existing notes field, record the screen visible when the player explained their choice and whether they opened the earlier decision. “Unaided” means no moderator hint. The interface supplies its own prompts. Keep the scoring unchanged.
+5. Export notes after each session. The notebook does not autosave. Check the download, then reopen the latest JSON to resume. Keep names and contact details out of the notebook. Report this round separately from the full game and replay study.
+
 ## Who
 
 - Ten solo testers from the general public with no professional background in AI policy, government or forecasting. An informal group sharing one seed code is optional.

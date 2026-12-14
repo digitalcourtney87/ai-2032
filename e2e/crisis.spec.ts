@@ -4,7 +4,7 @@
 import { expect, test } from "@playwright/test";
 import { finishTurn, playTurn, playUntil, scenarioTitle, startGame, toDecision } from "./play";
 
-const CRISIS_TITLES = ["The Deepfake Election", "The Incident", "The Warning"];
+const CRISIS_TITLES = ["The Election Recording", "The Incident", "The Warning"];
 
 test("a normal turn offers analysis and evidence, and shows no clock", async ({ page }) => {
   await startGame(page, "CRISIS-1");
@@ -38,13 +38,13 @@ test("both crisis turns in a run show the clock, sell no analysis and cut the ev
     }
   }
   // Every run has the scripted election crisis and exactly one interrupt.
-  expect(crisesSeen).toContain("The Deepfake Election");
+  expect(crisesSeen).toContain("The Election Recording");
   expect(crisesSeen).toHaveLength(2);
 });
 
 test("the rapid-authentication option is locked without Provenance level 2", async ({ page }) => {
   await startGame(page, "UNLOCK-1");
-  await playUntil(page, "The Deepfake Election", { track: "Evaluation science" });
+  await playUntil(page, "The Election Recording", { track: "Evaluation science" });
   await toDecision(page);
   await expect(page.locator("#choice-E")).toBeDisabled();
   await expect(page.getByText("Locked: needs Provenance infrastructure at level 2.")).toBeVisible();
@@ -52,7 +52,7 @@ test("the rapid-authentication option is locked without Provenance level 2", asy
 
 test("the same option is open, and listed first, once Provenance reaches level 2", async ({ page }) => {
   await startGame(page, "UNLOCK-1");
-  await playUntil(page, "The Deepfake Election", { track: "Provenance infrastructure" });
+  await playUntil(page, "The Election Recording", { track: "Provenance infrastructure" });
   await expect(page.getByText("Open to you because you prepared.")).toBeVisible();
   await expect(page.getByText("Your advisers' recommendations do not include this option.")).toBeVisible();
   await toDecision(page);

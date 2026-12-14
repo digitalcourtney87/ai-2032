@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Presenter",
+    "line": "Large professional services firms are hiring fewer graduates.",
+    "visual": "Rows of empty desks on an office floor.",
+    "duration": 3500
+  },
+  {
+    "speaker": "Hiring manager",
+    "line": "With AI, we can finish the same work sooner.",
+    "visual": "A stamp marks a report as reviewed.",
+    "duration": 4000
+  },
+  {
+    "speaker": "Graduate",
+    "line": "Where do I learn the job if nobody hires beginners?",
+    "visual": "A CV slides into an envelope.",
+    "duration": 4000
+  },
+  {
+    "speaker": "Presenter",
+    "line": "Productivity is rising. Unemployment remains steady.",
+    "visual": "The camera returns to the empty desks.",
+    "duration": 3500
+  }
+]

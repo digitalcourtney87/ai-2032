@@ -124,6 +124,9 @@ export function contentConditionProblems(content: Content): string[] {
       const at = `${where} choice ${choice.id}`;
       add(problems, `${at} requires`, "truth", choice.requires);
       add(problems, `${at} succeedsWhen`, "truth", choice.succeedsWhen);
+      choice.headlineVariants?.forEach((variant, index) => {
+        add(problems, `${at} headlineVariants[${index}].when`, "truth", variant.when);
+      });
       choice.conditionalEffects.forEach((effect, index) => {
         add(problems, `${at} conditionalEffects[${index}].when`, "luck", effect.when);
       });

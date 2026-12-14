@@ -2,19 +2,19 @@
   "id": "incident-cyber",
   "date": "2029-06",
   "title": "The Incident",
-  "briefing": "A severe AI-enabled attack has hit the UK. Services are disrupted, the cause is public, and ministers want a response today. You have minutes, not months, and the advice in the room is not agreed.",
+  "briefing": "A serious AI-enabled attack has disrupted UK services. Ministers want a response today. What happened is public. Whether a different policy would have prevented it is unclear.",
   "isCrisis": true,
   "domain": "cyber",
   "evidenceStrength": "strong",
   "severity": "veryHigh",
   "forecast": {
-    "question": "Chance of a further disruptive AI-enabled attack on the UK before the end of 2032.",
+    "question": "Chance of another disruptive AI-enabled attack on the UK by October 2032.",
     "resolvesBy": "2032-10",
     "resolution": { "eventId": "follow-on-attack" }
   },
   "adviserViews": {
     "shah": {
-      "stance": "One incident tells us little about the base rate. Respond to the damage; do not legislate from the wreckage.",
+      "stance": "One incident tells us little about how often this will happen. Deal with the damage before changing the law.",
       "recommends": "A",
       "memory": [
         {
@@ -42,7 +42,7 @@
       "recommends": "A"
     },
     "okafor": {
-      "stance": "People lost power and water. They need to see that someone is accountable when a deployment is negligent.",
+      "stance": "People lost access to services. If providers were negligent, who is accountable?",
       "recommends": "C"
     }
   },
@@ -67,7 +67,7 @@
     },
     {
       "id": "B",
-      "text": "Emergency agent security standards.",
+      "text": "Set emergency security standards for AI agents offered in the UK.",
       "lever": "marketAccess",
       "politicalCost": 3,
       "restrictive": true,
@@ -81,7 +81,7 @@
       "flagsRemoved": [],
       "queues": [{ "eventId": "follow-on-attack", "minDelay": 1, "maxDelay": 2 }],
       "requires": [],
-      "headline": "Emergency agent security standards take effect for every system offered in the UK."
+      "headline": "Emergency security standards take effect for AI agents offered in the UK."
     },
     {
       "id": "C",
@@ -122,13 +122,13 @@
       "flagsRemoved": [],
       "queues": [{ "eventId": "follow-on-attack", "minDelay": 1, "maxDelay": 2 }],
       "requires": [{ "track": { "key": "evaluation", "minLevel": 3 } }],
-      "headline": "The government's own incident-response model is deployed to contain the attack; recovery is measured in hours."
+      "headline": "The government uses its own AI system to help the public response team manage the disruption."
     }
   ],
   "evidencePanel": {
-    "known": "The UK's official assessment is that AI will raise the frequency and intensity of intrusions. Research on focusing events shows that regulation tends to follow disasters rather than precede them.",
-    "unknown": "Whether this attack marks a change in the base rate or one draw from the rate you already faced.",
-    "whyItMatters": "Restriction is cheapest after the harm and most expensive when it would have prevented it.",
+    "known": "The UK cyber security agency expects AI to increase the frequency and intensity of cyber threats. Studies of disasters show they can change political priorities.",
+    "unknown": "Whether this incident signals a lasting change in risk.",
+    "whyItMatters": "In the game, public pressure can make new rules easier to pass. That does not tell us whether those rules would have prevented this attack.",
     "sources": [
       {
         "label": "NCSC, Impact of AI on cyber threat from now to 2027",

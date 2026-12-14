@@ -2,13 +2,13 @@
   "id": "threshold-2032",
   "date": "2032-10",
   "title": "The 2032 Threshold",
-  "briefing": "A foreign-developed model passes a battery of unseen evaluations. It performs expert cyber operations, conducts scientific research, runs autonomously for days, improves parts of its own software, coordinates other agents and adapts when plans fail. One group of researchers believes it remains controllable. Another says existing evaluations can no longer bound its capabilities. There is no evidence of intent to harm, and no reliable way to show deployment is safe.",
+  "briefing": "An AI model developed abroad has passed tests it had never seen. It can conduct scientific research, carry out complex cyber tasks, improve parts of its own software and coordinate other AI systems for days. Researchers disagree over whether they can keep it under control. They have found no evidence of intent to harm, but cannot establish that deployment is safe.",
   "isCrisis": false,
   "domain": "frontier",
   "evidenceStrength": "mixed",
   "severity": "unknown",
   "forecast": {
-    "question": "Chance of a severe incident within two years if the model is deployed in the UK.",
+    "question": "Chance of a severe incident by October 2034 if the UK deploys this model.",
     "resolvesBy": "2034-10",
     "resolution": {
       "eventId": "post-deployment-incident"
@@ -29,13 +29,17 @@
       "recommends": "B",
       "memory": [
         {
+          "when": [{ "flag": "s6-unannounced-evaluations" }],
+          "line": "We ordered surprise tests in 2030. The results still haven’t reached us. What can we decide without them?"
+        },
+        {
           "when": [
             {
               "flag": "sandbagging-resolved",
               "not": true
             }
           ],
-          "line": "We never did establish why that 2030 system under-performed when watched. Every evaluation I am about to cite rests on that open question."
+          "line": "We still don’t know why the 2030 system performed worse when we watched it. How much can we rely on these new tests?"
         }
       ]
     },
@@ -54,7 +58,7 @@
               "not": true
             }
           ],
-          "line": "In 2030 I asked for a moratorium until the sandbagging was explained. It never was."
+          "line": "In 2030 I asked for a pause until we understood those test results. I’m still waiting for an explanation."
         }
       ]
     },
@@ -291,7 +295,7 @@
     },
     {
       "id": "D",
-      "text": "Lead a coordinated allied pause.",
+      "text": "Ask allies to pause deployment together.",
       "lever": "convening",
       "politicalCost": 4,
       "restrictive": true,
@@ -319,7 +323,7 @@
           "metric": {
             "key": "cooperation",
             "op": ">=",
-            "value": 65
+            "value": 59
           }
         },
         {
@@ -408,9 +412,9 @@
     }
   ],
   "evidencePanel": {
-    "known": "Expert syntheses describe the dilemma directly: acting early on thin evidence, or waiting for evidence that may arrive too late. Government testing shows what state capacity can and cannot establish about a system.",
+    "known": "Government evaluations measure performance on particular tasks. The International AI Safety Report describes the difficulty of judging how results will carry over to real use.",
     "unknown": "Whether the system is controllable. There is no evidence of intent to harm and no reliable way to show deployment is safe.",
-    "whyItMatters": "Each option succeeds or fails according to the world you built and the world you were dealt.",
+    "whyItMatters": "Waiting may buy time for better tests. Allowing deployment could bring earlier benefits while exposing people to risks the tests missed.",
     "sources": [
       {
         "label": "International AI Safety Report 2026",
@@ -419,7 +423,7 @@
       },
       {
         "label": "AISI, Frontier AI Trends Report (2025)",
-        "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+        "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
         "reviewed": "2026-09-18"
       },
       {

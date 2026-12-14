@@ -1,8 +1,8 @@
 {
   "id": "graduate-collapse",
   "date": "2028-10",
-  "title": "The Graduate Collapse",
-  "briefing": "Graduate recruitment at large professional-services firms has fallen 22% in two years. Employers say AI now does much junior research, drafting and analysis. Unemployment is stable and productivity is rising.",
+  "title": "The Fall in Graduate Hiring",
+  "briefing": "Under this game's assumptions, large professional services firms hired 22% fewer graduates than two years ago. Employers say AI now handles some junior tasks. Productivity is rising and unemployment is steady.",
   "isCrisis": false,
   "domain": "labour",
   "evidenceStrength": "moderate",
@@ -37,7 +37,7 @@
       "recommends": "A"
     },
     "okafor": {
-      "stance": "The bottom rung of the ladder has gone and it is not coming back. Build the replacement now, at scale.",
+      "stance": "If firms stop hiring beginners, where will the next generation learn? Give them another way into work.",
       "recommends": "D"
     }
   },
@@ -103,7 +103,7 @@
     },
     {
       "id": "B",
-      "text": "Employer incentive for AI-augmented apprenticeships.",
+      "text": "Offer employers incentives for apprenticeships that use AI.",
       "lever": "convening",
       "politicalCost": 3,
       "restrictive": false,
@@ -133,7 +133,7 @@
     },
     {
       "id": "C",
-      "text": "Levy on firms cutting junior intake, recycled into training.",
+      "text": "Charge firms that cut junior hiring and use the money for training.",
       "lever": "domesticLaw",
       "politicalCost": 5,
       "restrictive": true,
@@ -217,13 +217,13 @@
     }
   ],
   "evidencePanel": {
-    "known": "US payroll data show a double-digit relative fall in employment for 22 to 25 year olds in AI-exposed jobs. A separate study found no discernible economy-wide disruption in the 33 months after ChatGPT's release.",
-    "unknown": "Whether junior roles are being eliminated or deferred. Most of the evidence is from the United States.",
-    "whyItMatters": "A structural shock rewards early, expensive action. A transitional one makes the same action look like waste.",
+    "known": "US payroll data show that hiring for people aged 22 to 25 lagged in jobs more exposed to AI. A separate US study found no clear disruption across the wider labour market in the first 33 months after ChatGPT launched.",
+    "unknown": "Whether AI caused the gap, whether it will last and how closely UK hiring will follow the US pattern.",
+    "whyItMatters": "Training takes time to set up. If hiring recovers quickly, an expensive programme could arrive too late to help.",
     "sources": [
       {
-        "label": "Stanford Digital Economy Lab, Canaries in the Coal Mine? (2025)",
-        "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
+        "label": "Stanford Digital Economy Lab, Canaries in the Coal Mine? (revised August 2026)",
+        "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
         "reviewed": "2026-09-18"
       },
       {

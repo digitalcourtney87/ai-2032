@@ -1,8 +1,8 @@
 [
   {
     "id": "responsible-ai-power",
-    "title": "The Responsible AI Power",
-    "text": "By 2032 the UK can see the frontier, respond to it, and still grow. The state kept enough expertise to understand what it was regulating, and the economy kept enough momentum to pay for it. None of this was guaranteed by your choices alone: the same decisions, in a harder world or with worse luck, end somewhere else.",
+    "title": "Two targets met",
+    "text": "The UK met its targets for control and prosperity. The Prime Minister wants to know whether the public shares that confidence. What does the record on trust tell you?",
     "priority": 1,
     "when": [
       { "composite": { "key": "control", "op": ">=", "value": 55 } },
@@ -19,7 +19,7 @@
       },
       {
         "label": "AISI Frontier AI Trends Report",
-        "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+        "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
         "type": "UK government, December 2025",
         "stance": "context",
         "why": "What state capacity looks like in practice: two years of government testing across more than 30 frontier systems.",
@@ -29,8 +29,8 @@
   },
   {
     "id": "fortress",
-    "title": "The Fortress",
-    "text": "By 2032 the UK is secure, well-informed and falling behind. The state can evaluate systems it increasingly has to import, and the firms that might have built them have gone where the rules were lighter. Whether that trade was worth making depends on a counterfactual nobody can run: the incidents that did not happen.",
+    "title": "A split verdict",
+    "text": "The UK met its target for control but fell short on prosperity. Look at the economy, innovation and social stability. Which result would you defend in Parliament?",
     "priority": 1,
     "when": [
       { "composite": { "key": "control", "op": ">=", "value": 55 } },
@@ -65,8 +65,8 @@
   },
   {
     "id": "deregulated-frontier",
-    "title": "The Deregulated Frontier",
-    "text": "By 2032 the UK is one of the best places in the world to build and deploy advanced AI, and one of the least able to say what that AI is doing. Growth is real. So is the exposure. The bet was that capability would not convert into harm faster than the state could learn; the debrief shows how that bet went in this world, not whether it was wise.",
+    "title": "Prosperity with exposure",
+    "text": "The UK met its prosperity target, but its ability to manage AI risk fell short. What would you ask the next government to tackle first?",
     "priority": 1,
     "when": [
       { "composite": { "key": "control", "op": ">=", "value": 55 }, "not": true },
@@ -91,7 +91,7 @@
       },
       {
         "label": "Dual-Use Foundation Models with Widely Available Model Weights",
-        "url": "https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report",
+        "url": "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf",
         "type": "US NTIA, July 2024",
         "stance": "challenges",
         "why": "The counter-case: a marginal-risk analysis that recommended monitoring open weights rather than restricting them.",
@@ -101,8 +101,8 @@
   },
   {
     "id": "dependent-state",
-    "title": "The Dependent State",
-    "text": "By 2032 the UK neither shapes the frontier nor understands it well. It buys what others build, on terms others set, and learns about incidents from the press. This is where drift leads: capability advanced and expertise decayed every year, and the choices made did not outrun either. A middle power influences rather than controls, and influence has to be built before it is needed.",
+    "title": "Pressure on two fronts",
+    "text": "The next government inherits two problems. The UK fell short on both control and prosperity. Where could your team make the biggest difference with one more year?",
     "priority": 1,
     "when": [
       { "composite": { "key": "control", "op": ">=", "value": 55 }, "not": true },
@@ -130,10 +130,10 @@
   {
     "id": "unknown-frontier",
     "title": "The Unknown Frontier",
-    "text": "You built a state that can see clearly, kept systemic risk low, and declined to wave the 2032 system through — and still cannot say whether the system is controllable. The research below demonstrates the relevant capabilities in constructed settings; none of it shows how often they occur in deployment. That gap is what this ending is about. It is the state of the science.",
+    "text": "Your team has built strong expertise and kept measured risk low. Ministers still want to know whether the system will behave the same way outside a test. What can you tell them?",
     "priority": 2,
     "when": [
-      { "metric": { "key": "stateCapacity", "op": ">=", "value": 70 } },
+      { "metric": { "key": "stateCapacity", "op": ">=", "value": 58 } },
       { "metric": { "key": "systemicRisk", "op": "<=", "value": 35 } },
       { "flag": "final-cautious" },
       { "any": [{ "seedFact": "sandbaggingStrategic" }, { "flag": "sandbagging-resolved", "not": true }] }

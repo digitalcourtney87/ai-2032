@@ -37,8 +37,12 @@ export function soundSentence(sound: boolean, rank: number, of: number): string 
     : `${PREFIX}, this option ranked ${rank} of ${of} on expected outcome, judged only on what you could have known then. That counts as risky.`;
 }
 
-/** A causal link, always with the change in probability it produced. */
+// freezeOdds uses 0 for an event that was not yet in play. A newly assigned
+// probability is not an increase relative to a different policy.
 export function causalSentence(eventTitle: string, before: number, after: number): string {
+  if (before === 0 && after > 0) {
+    return `${PREFIX}, the first estimate for “${eventTitle}” was ${percent(after)}. There was no earlier estimate to compare.`;
+  }
   if (Math.round(before * 100) === Math.round(after * 100)) {
     return `${PREFIX}, this decision left the odds of “${eventTitle}” unchanged at ${percent(after)}.`;
   }
@@ -106,12 +110,21 @@ export function calibrationBins(forecasts: { forecast: number; outcome: 0 | 1 }[
 
 // ---------------------------------------------------------------- the run summary (DECISIONS.md, decision 11)
 
+// A delay can be reversed. Use the actual event links, never the option letter.
+// The final forecast is still scored by a hypothetical draw if there was no deployment.
+export function hypotheticalDeployment(view: DisplayedState, turn: number): boolean {
+  const row = view.debrief?.luck.find(item => item.turn === turn);
+  return row?.scenarioId === "threshold-2032" &&
+    !row.links.some(link => link.kind === "event" && link.id === "post-deployment-incident");
+}
+
 export interface RunRecord {
   seedCode: string;
   ending: string;
   endingScore: number;
+  finalReport?: string;
   brier: number;
-  decisions: { turn: number; scenario: string; choice: string; forecast: number; outcome: 0 | 1; boughtInfo: boolean; investedIn: string | null }[];
+  decisions: { turn: number; scenario: string; choice: string; forecast: number; outcome: 0 | 1; hypothetical?: boolean; boughtInfo: boolean; investedIn: string | null }[];
 }
 
 export function runSummary(view: DisplayedState, scenarioTitle: (id: string) => string, endingTitle: string): RunRecord {
@@ -119,6 +132,7 @@ export function runSummary(view: DisplayedState, scenarioTitle: (id: string) => 
   return {
     seedCode: view.seedCode,
     ending: endingTitle,
+    finalReport: view.headlines[0],
     endingScore: Math.round(debrief.endingScore * 10) / 10,
     brier: Math.round(debrief.brier * 1000) / 1000,
     decisions: (view.history ?? []).map((record, index) => ({
@@ -127,6 +141,7 @@ export function runSummary(view: DisplayedState, scenarioTitle: (id: string) => 
       choice: record.choiceId,
       forecast: Math.round(record.forecast * 100),
       outcome: debrief.forecasts[index]?.outcome ?? 0,
+      ...(hypotheticalDeployment(view, record.turn) ? { hypothetical: true } : {}),
       boughtInfo: record.boughtInfo,
       investedIn: record.investedIn,
     })),
@@ -135,9 +150,10 @@ export function runSummary(view: DisplayedState, scenarioTitle: (id: string) => 
 
 export function runSummaryText(summary: RunRecord): string {
   const lines = summary.decisions.map((d) =>
-    `${d.turn}. ${d.scenario}: option ${d.choice}; forecast ${d.forecast}% (${d.outcome === 1 ? "happened" : "did not happen"})`
+    `${d.turn}. ${d.scenario}: option ${d.choice}; forecast ${d.forecast}% (${d.hypothetical ? "hypothetical deployment, " : ""}${d.outcome === 1 ? "happened" : "did not happen"})`
     + `${d.boughtInfo ? "; bought analysis" : ""}${d.investedIn ? `; invested in ${TRACK_LABEL[d.investedIn as keyof typeof TRACK_LABEL]}` : ""}`);
-  return [`AI 2032 run summary`, `Seed code: ${summary.seedCode}`, `Ending: ${summary.ending}`, `Brier score: ${summary.brier}`, ``, ...lines].join("\n");
+  return [`AI 2032 run summary`, `Seed code: ${summary.seedCode}`, `Ending: ${summary.ending}`, `Brier score: ${summary.brier}`,
+    ...(summary.finalReport ? [`Final decision and outcome: ${summary.finalReport}`] : []), ``, ...lines].join("\n");
 }
 
 // ---------------------------------------------------------------- the debrief for everyone (DECISIONS.md, section F)
@@ -193,6 +209,9 @@ export function leastLikelyOutcome(debrief: { luck: readonly { links: readonly L
 
 /** Which decision a chance event was linked to, always with the change in odds that decision made, never as fate. */
 export function linkSentence(turn: number, scenarioTitle: string, before: number, after: number): string {
+  if (before === 0 && after > 0) {
+    return `${PREFIX}, the game first estimated its chance at ${percent(after)} in turn ${turn}, ${scenarioTitle}. There was no earlier estimate to compare.`;
+  }
   if (Math.round(before * 100) === Math.round(after * 100)) {
     return `${PREFIX}, your decision in turn ${turn}, ${scenarioTitle}, left its odds unchanged at ${percent(after)}.`;
   }
@@ -200,8 +219,12 @@ export function linkSentence(turn: number, scenarioTitle: string, before: number
 }
 
 /** The three composites in plain words, with the one rule that gives a newcomer a reference point (content/endings.json: 55). */
+// A composite can be a third below the target. Rounding it up to 55 would
+// contradict the ending. The underlying metrics are integers.
+export const compositeValue = (score: number) => Math.round(score * 10) / 10;
+
 export function compositeSentence(composites: Record<CompositeKey, number>): string {
-  const [control, prosperity, legitimacy] = [composites.control, composites.prosperity, composites.legitimacy].map(Math.round);
+  const [control, prosperity, legitimacy] = [composites.control, composites.prosperity, composites.legitimacy].map(compositeValue);
   return `${PREFIX}, the country finished on ${control} out of 100 for control (security, the state's capacity and low systemic AI risk), `
     + `${prosperity} for prosperity (economy, innovation and social stability) and ${legitimacy} for legitimacy (public trust). `
     + "Most endings depend on whether control and prosperity each reached 55.";

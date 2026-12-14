@@ -238,7 +238,8 @@ function applyDecision(state: GameState, content: Content): { state: GameState; 
 
   let next = enqueue({ ...state, metrics, flags, oddsModifiers }, content, choice.queues, source);
   if (choice.trackChange) next = raiseTrack(next, content, choice.trackChange.key);
-  return { state: next, succeeded, headline: choice.headline };
+  const report = choice.headlineVariants?.find(variant => allHold(variant.when, state));
+  return { state: next, succeeded, headline: report?.headline ?? choice.headline };
 }
 
 /** Handoff invariant 4: the odds each affected event faced, frozen when the decision is taken. */
@@ -292,6 +293,12 @@ function advance(state: GameState, content: Content): GameState {
     oddsAtTheTime: ctx.oddsAtTheTime,
     turn: state.turn,
     succeeded: decided.succeeded,
+    requirements: choice.succeedsWhen?.map(condition => ({
+      condition,
+      met: allHold([condition], state),
+      value: condition.metric ? state.metrics[condition.metric.key]
+        : condition.track ? state.tracks[condition.track.key] : undefined,
+    })),
     costPaid: ctx.choices.find((c) => c.id === choice.id)?.cost ?? choice.politicalCost,
     lockedChoiceIds: ctx.choices.filter((c) => c.status === "locked").map((c) => c.id),
   };
